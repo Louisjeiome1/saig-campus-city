@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>豚豚互助 · 担保结算沙盒</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="river.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <div class="brand"><canvas id="mark" width="100" height="100" aria-hidden="true"></canvas>豚豚互助<span>结算沙盒</span></div>
+      <nav aria-label="功能导航">
+        <button data-tab="home" aria-current="page">互助大厅</button>
+        <button data-tab="journal">积分流水</button>
+        <button data-tab="flow">状态流转图</button>
+      </nav>
+      <div class="tools">
+        <button data-act="limits"><i class="glyph">&#xE713;</i>限额设置</button>
+        <button data-act="reset" title="重置演示"><i class="glyph">&#xE777;</i>重置</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="wallet">
+      <div class="accounts">
+        <div class="wallet-top"><h1>互助积分账户</h1><span>仅用虚拟积分</span></div>
+        <div class="balances">
+          <div><span>小禾 · 可用</span><b id="payer">—</b></div>
+          <div><span>担保冻结</span><b id="held">—</b></div>
+          <div><span>阿澈 · 可用</span><b id="helper">—</b></div>
+        </div>
+        <div id="balanceCheck"></div>
+      </div>
+      <canvas id="river" aria-label="跃出江面的豚豚与积分金币，AI 辅助绘制" width="1160" height="420"></canvas>
+      <small class="credit">AI 辅助插画</small>
+    </section>
+    <div id="home">
+      <section class="new-order">
+        <h2>发起互助单</h2>
+        <div id="presets" aria-label="互助单模板"></div>
+        <form id="create">
+          <label>互助内容<input name="title" maxlength="48" autocomplete="off" required placeholder="填写一件互助小事"></label>
+          <div class="pair">
+            <label>跑腿费（积分）<input name="fee" inputmode="decimal" maxlength="8" placeholder="0.01 至 50" required></label>
+            <label>接单时限<select name="seconds">
+              <option value="10">10 秒</option><option value="30">30 秒</option>
+              <option value="180" selected>3 分钟</option><option value="900">15 分钟</option><option value="1800">30 分钟</option>
+            </select></label>
+          </div>
+          <div class="quota">
+            <div><span>今日已下单</span><span id="daily"></span></div>
+            <progress aria-label="今日积分限额使用量" id="progress" max="12000" value="0"></progress>
+            <div id="limitsHint"></div>
+          </div>
+          <div role="alert" id="warning"></div>
+          <button class="primary submit" id="place" type="submit" disabled>下单并冻结积分</button>
+          <p class="hint">无人接单时，冻结积分将自动退回小禾。</p>
+        </form>
+      </section>
+      <section class="orders">
+        <div class="section-top">
+          <h2>互助订单<span id="count"></span></h2>
+          <div class="filter" aria-label="筛选订单">
+            <button data-filter="all" aria-pressed="true">全部</button>
+            <button data-filter="active" aria-pressed="false">进行中</button>
+            <button data-filter="closed" aria-pressed="false">已结束</button>
+          </div>
+        </div>
+        <div id="list"></div>
+      </section>
+    </div>
+    <section id="journal" hidden>
+      <div class="section-top">
+        <h2>积分流水</h2>
+        <div class="tools">
+          <select id="orderFilter" aria-label="按互助单筛选"></select>
+          <button data-act="download"><i class="glyph">&#xE896;</i>导出 CSV</button>
+        </div>
+      </div>
+      <p id="audit"></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>时间 / 单号</th><th>操作人</th><th>记录</th><th>小禾可用</th><th>冻结</th><th>阿澈可用</th><th>结余（小禾 / 冻结 / 阿澈）</th></tr></thead>
+          <tbody id="entries"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="flow" hidden>
+      <div class="section-top"><h2>互助单状态流转图</h2><button data-act="print"><i class="glyph">&#xE749;</i>打印流转图</button></div>
+      <div class="paths">
+        <div class="route">
+          <strong>正常履约</strong>
+          <div class="stages">
+            <div><b>待接单</b>小禾下单并冻结</div><em>接单</em>
+            <div><b>配送中</b>阿澈取件</div><em>送达</em>
+            <div><b>待确认</b>小禾核对</div><em>确认收货</em>
+            <div class="paid"><b>已放款</b>积分转给阿澈</div>
+          </div>
+        </div>
+        <div class="route">
+          <strong>超时退回</strong>
+          <div class="stages">
+            <div><b>待接单</b>积分仍在冻结中</div><em>到期无人接单</em>
+            <div class="refunded"><b>已退回</b>积分退回小禾</div>
+          </div>
+        </div>
+        <div class="route">
+          <strong>发生争议</strong>
+          <div class="stages">
+            <div><b>配送中 / 待确认</b>小禾填写原因</div><em>转交</em>
+            <div class="disputed"><b>人工处理中</b>暂停结算，保持冻结</div><em>值班员裁决</em>
+            <div class="outcomes"><b>已放款给阿澈</b><b>已退回给小禾</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="flow-note">每单只有一次结算。单笔上限默认为 50 积分，每日上限默认为 120 积分。按下单日累计，退款仍占当日额度。</p>
+      <div class="example">
+        <h3>用 8.50 积分的带饭单对账</h3>
+        <div><span>期初</span><b>300.00 / 0.00 / 50.00</b></div>
+        <div><span>下单冻结</span><b>291.50 / 8.50 / 50.00</b></div>
+        <div><span>确认放款</span><b>291.50 / 0.00 / 58.50</b></div>
+        <p>从左到右依次为小禾可用、担保冻结和阿澈可用。三项合计始终为 350.00 积分。</p>
+      </div>
+    </section>
+    <footer><span id="storage">正在读取本机账本…</span><span>演示角色与订单均为虚构</span></footer>
+  </main>
+  <dialog aria-labelledby="dialogTitle">
+    <div class="section-top"><h2 id="dialogTitle"></h2><button aria-label="关闭" class="close" data-act="close">×</button></div>
+    <form id="dialogForm"><div id="body"></div><div id="modalError" role="alert"></div><div id="dialogButtons"></div></form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+{
+  "format": "SAIG27-v1",
+  "title": "江岸创意市集 · 现场布置",
+  "number": "BJ-1219-01",
+  "tax": "6",
+  "baseTax": "6",
+  "originalUpper": "",
+  "originalTotal": "",
+  "prices": [
+    {
+      "id": "M01",
+      "name": "桁架喷绘布",
+      "unit": "㎡",
+      "price": "85.00"
+    },
+    {
+      "id": "M02",
+      "name": "高清写真板",
+      "unit": "㎡",
+      "price": "68.00"
+    },
+    {
+      "id": "M03",
+      "name": "立式导视牌",
+      "unit": "套",
+      "price": "145.00"
+    },
+    {
+      "id": "M04",
+      "name": "桌面立牌",
+      "unit": "个",
+      "price": "28.50"
+    },
+    {
+      "id": "M05",
+      "name": "地贴覆哑膜",
+      "unit": "㎡",
+      "price": "56.00"
+    },
+    {
+      "id": "M06",
+      "name": "灯箱画面",
+      "unit": "㎡",
+      "price": "120.00"
+    },
+    {
+      "id": "M07",
+      "name": "安装与撤场",
+      "unit": "项",
+      "price": "680.00"
+    }
+  ],
+  "points": [
+    {
+      "code": "A01",
+      "name": "主舞台背景",
+      "material": "M01",
+      "width": "6",
+      "height": "3.2",
+      "qty": "1"
+    },
+    {
+      "code": "A02",
+      "name": "舞台侧翼",
+      "material": "M02",
+      "width": "1.2",
+      "height": "3.2",
+      "qty": "2"
+    },
+    {
+      "code": "B01",
+      "name": "入口签到墙",
+      "material": "M02",
+      "width": "3.6",
+      "height": "2.4",
+      "qty": "1"
+    },
+    {
+      "code": "B02",
+      "name": "入口导视",
+      "material": "M03",
+      "width": "",
+      "height": "",
+      "qty": "4"
+    },
+    {
+      "code": "C01",
+      "name": "市集摊位",
+      "material": "M04",
+      "width": "",
+      "height": "",
+      "qty": "16"
+    },
+    {
+      "code": "C02",
+      "name": "通道指引",
+      "material": "M05",
+      "width": "0.8",
+      "height": "0.45",
+      "qty": "12"
+    },
+    {
+      "code": "D01",
+      "name": "展区灯箱",
+      "material": "M06",
+      "width": "1.5",
+      "height": "2.2",
+      "qty": "2"
+    },
+    {
+      "code": "D02",
+      "name": "现场人工",
+      "material": "M07",
+      "width": "",
+      "height": "",
+      "qty": "1"
+    }
+  ],
+  "lines": [
+    {
+      "code": "A01",
+      "material": "M01",
+      "width": "6",
+      "height": "3.2",
+      "qty": "1",
+      "price": "85.00"
+    },
+    {
+      "code": "A02",
+      "material": "M02",
+      "width": "1.2",
+      "height": "3.2",
+      "qty": "2",
+      "price": "68.00"
+    },
+    {
+      "code": "B01",
+      "material": "M02",
+      "width": "3.6",
+      "height": "2.4",
+      "qty": "1",
+      "price": "68.00"
+    },
+    {
+      "code": "B02",
+      "material": "M03",
+      "width": "",
+      "height": "",
+      "qty": "4",
+      "price": "145.00"
+    },
+    {
+      "code": "C01",
+      "material": "M04",
+      "width": "",
+      "height": "",
+      "qty": "16",
+      "price": "28.50"
+    },
+    {
+      "code": "C02",
+      "material": "M05",
+      "width": "0.8",
+      "height": "0.45",
+      "qty": "12",
+      "price": "56.00"
+    },
+    {
+      "code": "D01",
+      "material": "M06",
+      "width": "1.5",
+      "height": "2.2",
+      "qty": "2",
+      "price": "120.00"
+    },
+    {
+      "code": "D02",
+      "material": "M07",
+      "width": "",
+      "height": "",
+      "qty": "1",
+      "price": "680.00"
+    }
+  ]
+}

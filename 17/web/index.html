@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123e36">
+  <title>陶仙居 · 扫码点单</title>
+  <link rel="icon" href="/art/sign.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到主要内容</a>
+  <header>
+    <div class="wrap top">
+      <a href="#menu" class="brand" aria-label="陶仙居首页">
+        <img src="/art/sign.png" alt=""><strong>陶仙居</strong><span>鱼籽炸酱面</span>
+      </a>
+      <nav id="nav" aria-label="切换工作台" hidden>
+        <a href="#menu">顾客点单</a>
+        <a href="#owner">店主管理</a>
+        <a href="#kitchen">后厨看板</a>
+      </nav>
+      <div class="tools">
+        <button id="share" hidden><i class="qrIcon" aria-hidden="true"></i>扫码入口</button>
+        <button id="large" aria-pressed="false"><b aria-hidden="true">大</b><span>大字版</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div id="offline" role="alert" hidden>暂时连不上店里，正在重连。请先别重复下单。</div>
+    <main id="main" tabindex="-1">
+      <p id="loading" role="status">正在取菜单…</p>
+      <section id="menu" class="split" hidden aria-label="顾客点单">
+        <div class="catalog">
+          <div class="welcome">
+            <img class="street" alt="" src="/art/street.png">
+            <div class="concierge">
+              <div class="askHead">
+                <h1>今天想吃什么？</h1>
+                <button id="listen"><i class="speaker" aria-hidden="true"></i><span>听推荐</span></button>
+              </div>
+              <form id="question">
+                <input id="ask" autocomplete="off" maxlength="64" aria-label="问菜单" placeholder="比如，20 元以内有什么不辣的面？">
+                <button>问掌柜</button>
+              </form>
+              <div class="ideas" aria-label="常问的问题">
+                <button data-query="招牌推荐">招牌推荐</button>
+                <button data-query="不辣的面">不辣的面</button>
+                <button data-query="15 元以内">15 元以内</button>
+              </div>
+            </div>
+          </div>
+          <div id="answer" hidden>
+            <button id="dismiss" class="close" aria-label="收起回答">×</button>
+            <div id="reply" aria-live="polite"></div>
+          </div>
+          <div class="categories">
+            <div id="filters" role="group" aria-label="菜单分类"></div>
+            <small>虚拟菜单 · AI 插画</small>
+          </div>
+          <div id="dishes"></div>
+        </div>
+        <aside id="rail">
+          <div id="cart" class="ticket"></div>
+        </aside>
+        <button id="bar" hidden aria-haspopup="dialog"></button>
+      </section>
+      <section id="owner" hidden>
+        <div class="pageHead">
+          <div><h1>今日菜单</h1><p id="summary"></p></div>
+          <button class="primary" id="new">＋ 新增菜品</button>
+        </div>
+        <div class="split">
+          <div class="paper">
+            <div id="ownerList"></div>
+          </div>
+          <aside class="paper editor">
+            <h2 id="editTitle">编辑菜品</h2>
+            <form id="editor">
+              <label>菜品名称<input name="name" required maxlength="14" autocomplete="off"></label>
+              <div class="pair">
+                <label>分类<select name="category"><option>面食</option><option>小菜</option><option>饮品</option></select></label>
+                <label>辣度<select name="flavor"><option>不辣</option><option>微辣</option><option>香辣</option></select></label>
+              </div>
+              <label>配料简介<input name="description" required maxlength="36" autocomplete="off"></label>
+              <label>单价（元）<input name="price" type="text" required inputmode="decimal" maxlength="6" autocomplete="off" placeholder="例如 18.50"></label>
+              <label class="check"><input type="checkbox" name="sold">标记售罄</label>
+              <p class="note">只填虚拟菜名和配料。保存后顾客会看到新菜单，已收订单保留原价。</p>
+              <p id="editInfo" role="status" hidden></p>
+              <button type="submit" class="primary" id="save">保存修改</button>
+            </form>
+          </aside>
+        </div>
+      </section>
+      <section id="kitchen" hidden>
+        <div class="pageHead">
+          <div><h1>后厨看板</h1><p>虚拟订单按收单时间排列，优先处理早到的单。</p></div>
+          <div id="sync" role="status"></div>
+        </div>
+        <div class="lanes" id="lanes"></div>
+      </section>
+    </main>
+    <footer>陶仙居 · 虚拟点单体验　<span>AI 辅助插画 · 本机语音朗读</span></footer>
+  </div>
+  <dialog id="shareBox" aria-labelledby="shareTitle">
+    <form method="dialog"><button aria-label="关闭扫码入口" class="close">×</button></form>
+    <h2 id="shareTitle">扫码点单</h2>
+    <p id="scope"></p>
+    <label id="ipChoice" hidden>本机网卡<select id="addresses"></select></label>
+    <img id="code" alt="点单地址二维码">
+    <a id="url" target="_blank" rel="noopener"></a>
+    <p id="help"></p>
+  </dialog>
+  <dialog id="basket" aria-label="我的点单">
+    <form method="dialog"><button class="close" aria-label="返回菜单">×</button></form>
+    <div id="drawer"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

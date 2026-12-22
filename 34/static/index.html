@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f38">
+  <title>云端伙伴 · 远程工作台</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#today" aria-label="云端伙伴首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>云端伙伴<small>远程工作台</small></span>
+    </a>
+    <nav class="main-nav" aria-label="工作台导航">
+      <button class="nav-item active" data-page="today"><span aria-hidden="true">⌂</span> 今日工作台</button>
+      <button class="nav-item" data-page="schedule"><span aria-hidden="true">▦</span> 排班管理</button>
+      <button class="nav-item" data-page="training"><span aria-hidden="true">✓</span> 培训中心 <b id="trainingBadge">0/3</b></button>
+      <button class="nav-item" data-page="pay"><span aria-hidden="true">◷</span> 计时与结算</button>
+    </nav>
+    <div class="top-actions">
+      <span class="offline"><i></i> 本机运行</span>
+      <button id="fontToggle" class="icon-button" title="切换大字模式" aria-label="切换大字模式" aria-pressed="false">A<sup>+</sup></button>
+      <button id="helpButton" class="icon-button" title="无障碍操作说明" aria-label="无障碍操作说明">?</button>
+      <label class="person-select"><span class="sr-only">选择虚构员工</span><select id="employeeSelect" aria-label="选择虚构员工"></select></label>
+      <span id="avatar" class="avatar" aria-hidden="true">云</span>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="page-today" class="page active" aria-labelledby="todayTitle">
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="tiny-line"></span> YOUR WORKSPACE</div>
+          <h1 id="todayTitle"><span id="greeting">早上好</span>，<span id="welcomeName">伙伴</span><span class="title-dot">。</span></h1>
+          <p class="lead">查看本周安排，完成三门培训后即可开始远程上岗演练。</p>
+        </div>
+        <div class="date-block"><span id="todayDate"></span><small>虚构员工 · 本机演练</small></div>
+      </div>
+
+      <div class="status-strip">
+        <div><span class="status-icon green" aria-hidden="true">✓</span><p>培训进度<strong id="homeTraining">0 / 3 已完成</strong></p><button data-goto="training" class="text-button">继续学习 <span>→</span></button></div>
+        <div><span class="status-icon orange" aria-hidden="true">▦</span><p>本周排班<strong id="homeShifts">— 个班次</strong></p><button data-goto="schedule" class="text-button">查看安排 <span>→</span></button></div>
+        <div><span class="status-icon blue" aria-hidden="true">◷</span><p>累计工时<strong id="homeHours">0 小时 0 分钟</strong></p><button data-goto="pay" class="text-button">查看结算 <span>→</span></button></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="card shift-card" aria-labelledby="nextShiftTitle">
+          <div class="card-heading"><div><h2 id="nextShiftTitle">演练班次</h2></div><span id="shiftPill" class="pill green-pill">已安排</span></div>
+          <div id="nextShift" class="next-shift-content"><div class="skeleton">正在读取排班…</div></div>
+          <div id="workPanel" class="work-panel">
+            <div class="work-ready" id="workReady">
+              <div class="ready-icon" aria-hidden="true">☕</div>
+              <div><h3>准备好了，就从这里开始</h3><p>请核对上方的日期、时间和岗位。</p></div>
+            </div>
+            <div class="work-active" id="workActive" hidden>
+              <div class="live-label"><i></i> 正在演练计时</div>
+              <div id="timer" class="timer" role="timer" aria-live="off">00:00:00</div>
+              <p id="timerNote">本次计时已安全保存在本机</p>
+            </div>
+            <div class="work-actions">
+              <button id="checkIn" class="button primary"><span aria-hidden="true">▶</span> 开始上岗</button>
+              <button id="checkOut" class="button stop" hidden><span aria-hidden="true">■</span> 结束上岗并结算</button>
+              <button id="voiceCheck" class="button voice"><span aria-hidden="true">♬</span> 语音 / 文字操作</button>
+              <button id="microphoneButton" class="button secondary" aria-pressed="false" aria-describedby="voicePrivacy"><span aria-hidden="true">●</span> 麦克风听令</button>
+            </div>
+            <p class="microcopy" id="voicePrivacy">麦克风听令可能联网。也可以用键盘执行同一条命令。</p>
+            <p class="microcopy" id="workHint"><span aria-hidden="true">ⓘ</span> 开始和结束都需确认，刷新页面不会丢失计时。</p>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="card learning-card" aria-labelledby="learnTitle">
+            <div class="card-heading"><div><span class="eyebrow">LEARNING PATH</span><h2 id="learnTitle">上岗前，先认识你的伙伴</h2></div><span class="round-arrow" aria-hidden="true">↗</span></div>
+            <div class="learning-art" aria-hidden="true"><span class="steam">~</span><span class="cup">▰</span><span class="spark">✦</span><span class="spark second">✧</span></div>
+            <p>三门短课，熟悉机器人协作、友好点单与交接流程。</p>
+            <button data-goto="training" class="button secondary full">进入培训中心 <span>→</span></button>
+          </section>
+          <section class="support-card">
+            <span class="support-icon" aria-hidden="true">♡</span>
+            <div><h3>需要一点帮助？</h3><p>值班伙伴随时在线，陪你解决设备和操作问题。</p></div>
+            <button id="supportButton" class="text-button">联系值班伙伴 →</button>
+          </section>
+        </aside>
+      </div>
+
+      <section class="week-preview" aria-labelledby="weekTitle">
+        <div class="section-heading"><div><span class="eyebrow">YOUR WEEK</span><h2 id="weekTitle">本周安排</h2></div><button data-goto="schedule" class="text-button">完整排班表 →</button></div>
+        <div id="weekPreview" class="week-preview-grid"></div>
+      </section>
+    </section>
+
+    <section id="page-schedule" class="page" aria-labelledby="scheduleTitle" hidden>
+      <div class="page-title-row"><div><span class="eyebrow">SCHEDULE STUDIO</span><h1 id="scheduleTitle">本周排班</h1><p class="lead">根据可用时段自动分配，兼顾岗位需求与每个人的工作量。</p></div><button id="autoSchedule" class="button primary">↻ 自动重排本周</button></div>
+      <div class="schedule-stats" id="scheduleStats"></div>
+      <div class="schedule-layout">
+        <section class="card timetable-card" aria-labelledby="timetableTitle">
+          <div class="card-heading"><div><h2 id="timetableTitle">本周岗位表</h2><p class="muted">每个岗位一人 · 空白岗位会明确标记</p></div><span id="weekRange" class="pill"></span></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="本周岗位排班表，可横向滚动"><table id="scheduleTable" class="schedule-table"><caption class="sr-only">按时段、日期和岗位查看排班</caption></table></div>
+          <div class="legend"><span><i class="dot blue"></i>吧台协作</span><span><i class="dot coral"></i>出品协助</span><span><i class="dot sage"></i>桌面整理</span><span><i class="dot empty"></i>待协调</span><span>岗位仅区分职责，结算使用员工固定演示时薪</span></div>
+        </section>
+        <aside class="card availability-card">
+          <span class="eyebrow">AVAILABILITY</span><h2>修改可用时段</h2>
+          <p class="muted">选择员工和日期，再点选方便工作的两小时。</p>
+          <label>虚构员工<select id="availabilityEmployee"></select></label>
+          <label>工作日期<select id="availabilityDate"></select></label>
+          <div id="slotEditor" class="slot-editor" role="group" aria-label="可用时段"></div>
+          <div class="info-note"><span aria-hidden="true">ⓘ</span><p>修改后请点击“自动重排本周”。正在计时的班次不会被换人；冲突和无法覆盖的岗位会标记为待协调。</p></div>
+          <button id="validateSchedule" class="button secondary full">检查排班冲突</button>
+          <div id="validationResult" class="validation-result" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-training" class="page" aria-labelledby="trainingTitle" hidden>
+      <div class="page-title-row"><div><span class="eyebrow">LEARN AT YOUR PACE</span><h1 id="trainingTitle">上岗培训</h1><p class="lead">三门短课可随时回看，完成学习后点击打卡。</p></div><div class="training-progress"><strong id="trainingPercent">0%</strong><span>当前员工已完成</span></div></div>
+      <div id="courseList" class="course-grid"></div>
+      <section class="card keyboard-card"><div><span class="eyebrow">PRACTICE SPACE</span><h2>不用鼠标，也能完成</h2><p>按 Tab 移动，Enter 或空格激活按钮。试试下面的语音听写输入框。</p></div><div><label for="practiceNote">交接备注（选填）</label><textarea id="practiceNote" rows="3" placeholder="例如：设备已检查，交接记录已确认。"></textarea><button id="dictateButton" class="button secondary">♬ 语音输入备注</button></div></section>
+    </section>
+
+    <section id="page-pay" class="page" aria-labelledby="payTitle" hidden>
+      <div class="page-title-row"><div><span class="eyebrow">TIME & PAY</span><h1 id="payTitle">计时与结算</h1><p class="lead">计时精确到秒，金额按秒比例结算，四舍五入到分。</p></div><button id="exportButton" class="button secondary">↓ 导出演示 CSV</button></div>
+      <div id="paySummary" class="pay-summary"></div>
+      <section class="card"><div class="card-heading"><div><h2>上岗记录</h2><p class="muted">当前虚构员工 · 刷新后记录仍在</p></div><span class="pill">本机 SQLite</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="上岗记录表，可横向滚动"><table class="pay-table"><caption class="sr-only">个人演练计时及结算明细</caption><thead><tr><th scope="col">班次</th><th scope="col">上岗时间</th><th scope="col">下岗时间</th><th scope="col">计时</th><th scope="col">结算</th></tr></thead><tbody id="payRecords"></tbody></table></div></section>
+      <section class="formula-card"><span aria-hidden="true">∑</span><div><h3>透明结算规则</h3><p>应结金额 = 员工时薪 × 有效秒数 ÷ 3600，结果四舍五入到分。跨日按实际上岗与下岗时间计算，不截断、不重复。</p></div></section>
+    </section>
+  </main>
+
+  <footer><span><span class="brand-mini">云端伙伴</span> · 让远程工作更从容</span><span>20 位员工均为完全虚构 · 数据仅存本机 · 非真实工资发放</span></footer>
+  <nav class="mobile-nav" aria-label="移动端导航"><button data-goto="today" class="active">⌂<span>工作台</span></button><button data-goto="schedule">▦<span>排班</span></button><button data-goto="training">✓<span>培训</span></button><button data-goto="pay">◷<span>结算</span></button></nav>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle"><form method="dialog"><span class="dialog-icon" aria-hidden="true">☕</span><h2 id="confirmTitle">确认操作</h2><p id="confirmText"></p><div id="confirmDetails" class="confirm-details"></div><div class="dialog-actions"><button value="cancel" class="button secondary" autofocus>取消</button><button id="confirmAction" aria-describedby="confirmText confirmDetails" value="default" class="button primary">确认</button></div></form></dialog>
+  <dialog id="helpDialog" aria-labelledby="helpTitle"><form method="dialog"><h2 id="helpTitle">用你方便的方式操作</h2><div class="help-list"><p><kbd>Tab</kbd> 依次移动，<kbd>Enter</kbd> / <kbd>Space</kbd> 激活按钮。</p><p><kbd>Alt</kbd> + <kbd>1–4</kbd> 切换工作台、排班、培训、结算。</p><p>大字按钮可放大全站文字。动态结果通过读屏状态区播报。</p><p>“麦克风听令”只在你主动点击后调用浏览器语音识别，可能使用浏览器供应商的联网语音服务。拒绝、失败或不支持时，可聚焦下面输入框使用 Windows <kbd>Win</kbd> + <kbd>H</kbd> 系统听写、系统语音控制或直接输入命令。</p><label for="voiceCommand">语音听写 / 文字命令</label><input id="voiceCommand" placeholder="开始上岗 / 结束上岗 / 查看结算"><button id="runVoiceCommand" value="noop" type="button" class="button secondary">执行命令</button></div><button class="button primary full">知道了</button></form></dialog>
+  <dialog id="resetDialog" aria-labelledby="resetTitle"><form method="dialog"><h2 id="resetTitle">重置全部演示？</h2><p>这会清空所有培训与计时记录，并重建排班。员工与可用时段保持不变。</p><label for="resetText">请输入“重置演示”</label><input id="resetText" autocomplete="off"><div class="dialog-actions"><button value="cancel" class="button secondary">取消</button><button id="resetAction" value="default" class="button stop">确认清空</button></div></form></dialog>
+  <button id="resetDemo" class="reset-demo">重置演示数据</button>
+</body>
+</html>

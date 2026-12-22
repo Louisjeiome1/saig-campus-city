@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>量尺 · 活动物料报价</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <div class="brand"><i class="logo" aria-hidden="true"></i>量尺<span>物料报价</span></div>
+      <nav aria-label="项目数据">
+        <button data-tab="lines" aria-current="page">报价工作台</button>
+        <button data-tab="points">点位清单</button>
+        <button data-tab="prices">物料价目表</button>
+      </nav>
+      <div class="top-actions">
+        <button data-act="templates"><i class="glyph">&#xE8B7;</i>项目模板</button>
+        <button class="primary" data-act="export"><i class="glyph">&#xE74E;</i>导出报价</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="heading">
+      <div>
+        <div class="projectTitle">
+          <h1 id="title"></h1>
+          <button class="icon" data-act="rename" aria-label="修改项目名称和编号" title="修改项目名称和编号"><i class="glyph">&#xE70F;</i></button>
+        </div>
+        <div class="metadata"><span id="number"></span><span id="save"></span></div>
+      </div>
+      <div class="buttons">
+        <button data-act="undo" id="undo" disabled><i class="glyph">&#xE7A7;</i>撤销</button>
+        <button data-act="errors"><i class="glyph">&#xE9D9;</i>试查 5 处错漏</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="sheet">
+        <div class="bar">
+          <h2 id="sheetTitle"></h2>
+          <div class="buttons" id="actions"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div id="foot"></div>
+      </section>
+      <aside>
+        <section class="totals">
+          <div class="hero">
+            <canvas width="480" height="270" id="blueprint" aria-hidden="true"></canvas>
+            <div>含税合计（元）</div>
+            <div class="value"><span>¥</span><strong id="gross"></strong></div>
+            <div id="capital"></div>
+          </div>
+          <div class="breakdown">
+            <div><span>未税合计</span><b id="net"></b></div>
+            <div><label for="tax">税率</label><span class="percent"><input id="tax" data-field="tax" maxlength="6" inputmode="decimal">%</span><b id="taxValue"></b></div>
+          </div>
+          <details id="review">
+            <summary>核对原单大小写<span id="reviewState"></span></summary>
+            <label>原单小写（元）<input id="originalTotal" data-field="originalTotal" placeholder="粘贴含税合计" maxlength="40"></label>
+            <label>原单大写<input id="originalUpper" data-field="originalUpper" placeholder="粘贴待核对的大写金额" maxlength="100"></label>
+          </details>
+        </section>
+        <section class="audit" aria-live="polite">
+          <div class="bar"><h2>自动核查</h2><span id="status"></span></div>
+          <div id="checks"></div>
+        </section>
+      </aside>
+    </div>
+    <footer><span><i class="glyph">&#xE72E;</i>离线核算，项目仅保存在本机浏览器</span><button data-act="rules">查看核算规则</button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="bar"><h2 id="dialogTitle"></h2><button data-act="close" aria-label="关闭" class="icon">×</button></div>
+    <div id="dialogContent"></div>
+  </dialog>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <div role="status" id="toast" hidden></div>
+  <article id="print"></article>
+</body>
+</html>

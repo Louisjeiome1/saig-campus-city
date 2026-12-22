@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>知序 · 企业 AI 转型诊断</title>
+  <link rel="stylesheet" href="/static/diagnosis.css">
+  <script id="questions" type="application/json">{{ questions | tojson }}</script>
+  <script src="/static/diagnosis.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <div class="identity"><i class="mark" aria-hidden="true"></i><strong>知序</strong><span>企业 AI 转型诊断</span></div>
+      <div class="actions">
+        <small class="local">本机处理</small>
+        <button id="reset" class="plain" disabled>重新访谈</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="interview">
+      <section class="hero">
+        <div>
+          <h1>从哪件事开始用 AI？</h1>
+          <p>用 10 个问题梳理现状，找到 3 个适合试点的智能体，估算工期和投入。</p>
+        </div>
+        <div class="steps-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+      <div class="workspace">
+        <aside>
+          <div class="meter">
+            <div class="bar-title"><h2>访谈提纲</h2><span id="counter">0 / 10</span></div>
+            <progress id="progress" value="0" max="10" aria-label="访谈进度"></progress>
+            <nav id="outline" aria-label="按题目查看或修改"></nav>
+          </div>
+        </aside>
+        <div class="column">
+          <section class="chat">
+            <div class="chat-head">
+              <div class="chat-title"><span class="spark" aria-hidden="true">✳</span><h2>诊断访谈</h2></div>
+              <span id="stageLabel"></span>
+            </div>
+            <div id="dialogue" aria-live="polite"></div>
+            <form id="composer" autocomplete="off">
+              <div class="input-frame">
+                <textarea id="answer" required rows="3" maxlength="1000" aria-label="您的回答" aria-describedby="message" spellcheck="false"></textarea>
+                <div class="bottom">
+                  <span id="characterCount">0 / 1000</span>
+                  <button id="send" class="primary">下一题 →</button>
+                </div>
+              </div>
+              <p id="message" role="status"></p>
+            </form>
+          </section>
+          <section class="examples">
+            <div class="bar-title"><h2>体验虚构案例</h2><small>点击查看完整诊断</small></div>
+            <div id="examples"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section id="result" hidden>
+      <div class="toolbar">
+        <button id="edit" class="plain">← 回看访谈</button>
+        <div class="actions">
+          <button id="print" class="secondary">打印 / 存为 PDF</button>
+          <button id="download" class="primary">下载报告 ↓</button>
+        </div>
+      </div>
+      <article id="report"></article>
+    </section>
+    <dialog id="confirm" aria-labelledby="confirmTitle">
+      <form method="dialog">
+        <h2 id="confirmTitle"></h2>
+        <p>当前访谈只在此页面保留，继续后将清空这些回答。</p>
+        <div class="actions">
+          <button value="cancel" autofocus class="secondary">取消</button>
+          <button value="confirm" class="primary">继续</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

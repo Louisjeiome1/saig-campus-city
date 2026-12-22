@@ -1,0 +1,22 @@
+[
+  {"place":"bagong","question":"它是哪一年建成的？","must":["1901","1910"]},
+  {"place":"bagong","question":"谁建的？","must":["巴诺夫"]},
+  {"place":"bagong","question":"它的建筑师是谁？","must":["暂无确切资料"]},
+  {"place":"pinghe","question":"平和打包厂过去用来做什么？","must":["1905","棉花"]},
+  {"place":"pinghe","question":"1931 年这里发生过什么？","must":["水位","洪水"]},
+  {"place":"gude","question":"古德寺什么时候开始？","must":["1877"]},
+  {"place":"gude","question":"圆通宝殿有几座塔？","must":["9"]},
+  {"place":"gude","question":"圆通宝殿是哪一年开工？","must":["暂无确切资料","1914","1921"]},
+  {"place":"august","question":"八七会议是哪天开的？","must":["1927","8 月 7 日"]},
+  {"place":"station","question":"大智门火车站什么时候停用？","must":["1991","停用"]},
+  {"place":"zhan","question":"詹天佑住在哪里，住了多久？","must":["1912","1919"]},
+  {"place":"customs","question":"江汉关钟楼有多高？","must":["45.85"]},
+  {"place":"orthodox","question":"东正教堂是哪一年建的？","must":["1892","1895"]},
+  {"place":"hsbc","question":"汇丰旧址是哪一年落成？","must":["暂无确切资料"]},
+  {"place":"bank","question":"华俄道胜银行旧址在哪里？","must":["162"]},
+  {"place":"foreign","question":"外交部旧址原来是什么？","must":["1905","江汉关监督公署"]},
+  {"place":"central","question":"哪些人在中共中央机关旧址工作过？","must":["周恩来","毛泽东"]},
+  {"place":"qu","question":"瞿秋白什么时候到武汉？","must":["1927","3 月"]},
+  {"place":"street","question":"黎黄陂路有多长，有多少栋建筑？","must":["604","17"]},
+  {"place":"xianan","question":"咸安坊什么时候建成？","must":["1915","1933"]}
+]

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163f32" />
+    <title>陶仙居 · 老顾客复购助手</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">跳到主要内容</a>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">陶</span>
+        <div>
+          <p class="brand-name">陶仙居鱼籽炸酱面</p>
+          <h1>老顾客复购助手</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="local-badge"><span aria-hidden="true"></span>本地演示</span>
+        <button class="text-button" id="resetDemo" type="button">重置演示数据</button>
+      </div>
+    </header>
+
+    <div class="notice notice-error" id="storageNotice" role="alert" hidden>
+      <strong>本机数据暂时无法读取</strong>
+      <p>为保护已有记录，页面不会覆盖原始内容。你可以导出故障原始数据，或清除本机数据后重新开始。</p>
+      <div class="button-row">
+        <button class="button button-secondary" id="exportBroken" type="button">导出原始数据</button>
+        <button class="button button-danger-quiet" id="discardBroken" type="button">清除并重新开始</button>
+      </div>
+    </div>
+
+    <main id="workspace" tabindex="-1">
+      <section class="shop-panel" aria-labelledby="shopTitle">
+        <div class="shop-heading">
+          <div>
+            <p class="section-intro">门店经营</p>
+            <h2 id="shopTitle">把熟客的每次回来，记清楚</h2>
+          </div>
+          <label class="range-label" for="rangeSelect">
+            统计范围
+            <select id="rangeSelect">
+              <option value="7">近 7 天</option>
+              <option value="30" selected>近 30 天</option>
+              <option value="90">近 90 天</option>
+            </select>
+          </label>
+        </div>
+        <div class="repurchase-layout">
+          <div class="rate-block">
+            <div class="rate-label">老顾客复购率</div>
+            <div class="rate-value"><span id="repurchaseRate">0</span><span class="rate-unit">%</span></div>
+            <p id="rateExplanation">计算中</p>
+          </div>
+          <div class="funnel" aria-label="复购率计算过程">
+            <div class="funnel-step"><span class="funnel-number" id="windowOrders">0</span><span class="funnel-label">窗口内订单</span></div>
+            <div class="funnel-connector" aria-hidden="true"></div>
+            <div class="funnel-step"><span class="funnel-number" id="buyingMembers">0</span><span class="funnel-label">有消费会员</span></div>
+            <div class="funnel-connector" aria-hidden="true"></div>
+            <div class="funnel-step funnel-step-accent"><span class="funnel-number" id="repeatMembers">0</span><span class="funnel-label">复购会员</span></div>
+          </div>
+        </div>
+        <p class="formula-note">复购率 = 统计范围内消费 ≥ 2 次的会员 ÷ 有消费会员。每人只计一次，按实付金额汇总。</p>
+      </section>
+
+      <nav class="view-tabs" aria-label="工作区">
+        <button class="view-tab is-active" type="button" data-view="customers" aria-selected="true">顾客与订单</button>
+        <button class="view-tab" type="button" data-view="reminders" aria-selected="false">提醒与退订</button>
+        <button class="view-tab" type="button" data-view="records" aria-selected="false">积分与流水</button>
+        <button class="view-tab" type="button" data-view="export" aria-selected="false">数据备份</button>
+      </nav>
+
+      <section class="view-panel" id="customersView" data-view-panel="customers" aria-labelledby="customersTitle">
+        <div class="customer-layout">
+          <section class="panel customer-directory" aria-labelledby="customersTitle">
+            <div class="panel-heading">
+              <div><h2 id="customersTitle">顾客</h2><p class="panel-subtitle">选择顾客后记录消费与生日券</p></div>
+              <button class="button button-primary button-compact" id="openJoin" type="button">办理入会</button>
+            </div>
+            <div class="search-box">
+              <label class="sr-only" for="memberSearch">按昵称或手机号查找顾客</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+              <input id="memberSearch" type="search" placeholder="搜索昵称或手机号" autocomplete="off" />
+            </div>
+            <div class="member-list" id="memberList" role="listbox" aria-label="顾客列表"></div>
+            <p class="empty-state" id="memberEmpty" hidden>没有匹配的顾客，请换个昵称或手机号。</p>
+            <button class="join-card" id="openJoinSecondary" type="button">
+              <span class="join-card-icon" aria-hidden="true">＋</span>
+              <span><strong>新顾客想常回来？</strong><small>一步办理入会，提醒授权由顾客自己决定</small></span>
+            </button>
+          </section>
+
+          <div class="customer-detail">
+            <section class="panel member-profile" id="memberProfile" aria-live="polite" aria-label="顾客详情"></section>
+            <div class="detail-actions">
+              <section class="panel action-panel" aria-labelledby="orderTitle">
+                <div class="action-heading">
+                  <div><h2 id="orderTitle">记一笔到店消费</h2><p class="panel-subtitle">1 元 = 1 积分，按券后实付金额计算</p></div>
+                  <span class="step-tag">消费入账</span>
+                </div>
+                <form id="orderForm" novalidate>
+                  <input type="hidden" id="orderMemberId" />
+                  <input type="hidden" id="orderCouponId" />
+                  <input type="hidden" id="orderOperationId" />
+                  <div class="form-grid form-grid-order">
+                    <div class="field">
+                      <label for="orderAmount">消费金额</label>
+                      <div class="input-with-unit"><input id="orderAmount" type="text" inputmode="decimal" placeholder="28.00" autocomplete="off" required /><span aria-hidden="true">元</span></div>
+                      <p class="field-error" id="orderAmountError" role="alert" hidden></p>
+                    </div>
+                    <div class="field coupon-choice">
+                      <label for="couponSelect">生日券</label>
+                      <select id="couponSelect" required><option value="">不使用生日券</option></select>
+                      <p class="field-hint" id="couponHint">选择顾客后可用生日券会显示在这里</p>
+                    </div>
+                  </div>
+                  <div class="order-total" aria-live="polite"><span>预计实付</span><strong>¥ <span id="orderPayable">0.00</span></strong></div>
+                  <p class="form-error" id="orderError" role="alert" hidden></p>
+                  <button class="button button-primary button-full" type="submit">确认消费并入账</button>
+                  <p class="action-note">重复点击同一笔消费只入账一次，刷新后记录仍会保留。</p>
+                </form>
+              </section>
+
+              <section class="panel action-panel" aria-labelledby="couponTitle">
+                <div class="action-heading">
+                  <div><h2 id="couponTitle">生日券</h2><p class="panel-subtitle">每位会员每个自然年限领一张</p></div>
+                  <span class="coupon-value">¥8</span>
+                </div>
+                <div class="coupon-detail" id="couponDetail"></div>
+                <button class="button button-secondary button-full" id="claimCoupon" type="button">领取今年生日券</button>
+                <p class="form-error" id="couponError" role="alert" hidden></p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-panel" id="remindersView" data-view-panel="reminders" aria-labelledby="remindersTitle" hidden>
+        <div class="reminders-layout">
+          <section class="panel reminder-center" aria-labelledby="remindersTitle">
+            <div class="panel-heading">
+              <div><h2 id="remindersTitle">到店提醒</h2><p class="panel-subtitle">仅在本机演示通知内容，不连接短信、微信或电话</p></div>
+              <button class="button button-secondary button-compact" id="previewReminders" type="button">预览今日提醒</button>
+            </div>
+            <div class="reminder-rules">
+              <div><strong>只覆盖已授权顾客</strong><p>未授权、已退订和已停用的顾客会自动排除。</p></div>
+              <span class="rule-count"><span id="eligibleCount">0</span> 人可接收</span>
+            </div>
+            <div class="reminder-preview" id="reminderPreview" aria-live="polite">
+              <div class="reminder-empty"><span aria-hidden="true">✉</span><p>点击“预览今日提醒”生成本地通知，列表只显示已授权顾客。</p></div>
+            </div>
+            <div class="reminder-log">
+              <h3>本机通知记录</h3>
+              <div class="table-wrap">
+                <table><thead><tr><th scope="col">生成时间</th><th scope="col">顾客</th><th scope="col">状态</th></tr></thead><tbody id="notificationLog"></tbody></table>
+              </div>
+            </div>
+          </section>
+          <aside class="panel consent-center" aria-labelledby="consentTitle">
+            <h2 id="consentTitle">当前顾客的提醒授权</h2>
+            <div id="consentCard"></div>
+            <div class="consent-history"><h3>授权变更记录</h3><ol id="consentLog"></ol></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view-panel" id="recordsView" data-view-panel="records" aria-labelledby="recordsTitle" hidden>
+        <div class="records-layout">
+          <section class="panel" aria-labelledby="recordsTitle">
+            <div class="panel-heading">
+              <div><h2 id="recordsTitle">积分与消费流水</h2><p class="panel-subtitle">积分来自真实订单，每笔都可追到对应消费</p></div>
+              <div class="points-summary"><span>当前顾客积分</span><strong id="pointsBalance">0</strong></div>
+            </div>
+            <div class="table-wrap">
+              <table><thead><tr><th scope="col">时间</th><th scope="col">变动</th><th scope="col">说明</th></tr></thead><tbody id="ledgerTable"></tbody></table>
+            </div>
+          </section>
+          <aside class="panel order-history" aria-labelledby="orderHistoryTitle"><h2 id="orderHistoryTitle">消费明细</h2><div id="orderHistory"></div></aside>
+        </div>
+      </section>
+
+      <section class="view-panel" id="exportView" data-view-panel="export" aria-labelledby="exportTitle" hidden>
+        <section class="panel backup-panel" aria-labelledby="exportTitle">
+          <div class="backup-icon" aria-hidden="true">⇩</div>
+          <h2 id="exportTitle">数据留在当前浏览器</h2>
+          <p>顾客、订单、积分、生日券和提醒记录保存在当前浏览器的本地存储中。导出备份可用于换机核对，本演示不会上传任何数据。</p>
+          <div class="backup-stats" id="backupStats"></div>
+          <div class="button-row">
+            <button class="button button-primary" id="exportData" type="button">导出数据备份</button>
+            <button class="button button-danger-quiet" id="clearData" type="button">清空本机数据</button>
+          </div>
+          <p class="action-note">清空前请先导出备份。清空后刷新页面会生成一套虚构演示数据。</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer"><p>陶仙居鱼籽炸酱面 · 门店会员演示</p><p>所有顾客均为虚构，数据只保存在本机。</p></footer>
+
+    <dialog id="joinDialog" aria-labelledby="joinDialogTitle">
+      <form id="joinForm" novalidate>
+        <div class="dialog-heading">
+          <div><p class="section-intro">自愿办理</p><h2 id="joinDialogTitle">一步加入会员</h2></div>
+          <button class="icon-button" id="closeJoin" type="button" aria-label="关闭入会窗口">×</button>
+        </div>
+        <p class="dialog-intro">留下昵称和手机号，消费即可累计积分。生日用于生日券，提醒授权可随时撤回。</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="joinNickname">昵称</label>
+            <input id="joinNickname" type="text" maxlength="20" placeholder="例如：林阿姨" autocomplete="off" required />
+            <p class="field-error" id="joinNicknameError" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="joinPhone">手机号</label>
+            <input id="joinPhone" type="text" inputmode="numeric" maxlength="20" placeholder="11 位手机号" autocomplete="off" required />
+            <p class="field-error" id="joinPhoneError" role="alert" hidden></p>
+          </div>
+          <div class="field field-full">
+            <label for="joinBirthday">生日</label>
+            <input id="joinBirthday" type="date" required />
+            <p class="field-hint">仅用于生日券与会员关怀，不会公开展示完整日期。</p>
+            <p class="field-error" id="joinBirthdayError" role="alert" hidden></p>
+          </div>
+        </div>
+        <label class="consent-choice" for="joinConsent">
+          <input id="joinConsent" type="checkbox" />
+          <span><strong>我愿意接收陶仙居到店提醒</strong><small>可选。不勾选也能完成入会，之后可在“提醒与退订”中随时更改或退订。</small></span>
+        </label>
+        <p class="form-error" id="joinError" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancelJoin" type="button">暂不办理</button>
+          <button class="button button-primary" id="submitJoin" type="submit">确认入会</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

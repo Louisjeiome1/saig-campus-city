@@ -1,0 +1,48 @@
+from pathlib import Path
+import json
+import os
+from playwright.sync_api import sync_playwright, expect
+out=Path(__file__).resolve().parent / 'evidence'
+out.mkdir(parents=True,exist_ok=True)
+base = os.getenv("SAIG26_URL", "http://127.0.0.1:5026/")
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True, channel="chrome", executable_path=os.getenv("CHROME_PATH"))
+    page=browser.new_page(viewport={"width":1440,"height":1000}, device_scale_factor=1)
+    errors=[]
+    page.on("pageerror",lambda e: errors.append("PAGEERROR "+str(e)))
+    page.on("response", lambda res: errors.append(str(res.status) + " " + res.url) if res.status >= 400 else None)
+    page.on("console",lambda msg: errors.append("CONSOLE "+msg.text) if msg.type=="error" else None)
+    page.goto(base,wait_until="networkidle")
+    expect(page.locator("h1")).to_have_count(0)
+    expect(page.locator("#title")).to_have_text("潮汐设计分享会")
+    page.screenshot(path=str(out/"01-desktop-plan.png"),full_page=True)
+    page.get_by_role("button",name="物料与报价").click()
+    expect(page.locator("#billContent")).to_contain_text("含税合计")
+    expect(page.locator("#billContent")).to_contain_text("7,017.60")
+    page.screenshot(path=str(out/"02-desktop-bill.png"),full_page=True)
+    page.get_by_role("button",name="点位布置").click()
+    page.locator("#projects").click()
+    page.locator('[data-sample="market"]').click()
+    page.locator('#dialog').wait_for(state='hidden')
+    expect(page.locator("#title")).to_have_text("绿荫周末市集")
+    page.screenshot(path=str(out/"03-market-plan.png"),full_page=True)
+    page.locator("#review").click()
+    expect(page.locator("#dialogTitle")).to_have_text("空间与需求检查")
+    page.screenshot(path=str(out/"04-review.png"),full_page=True)
+    page.locator("#closeDialog").click()
+    page.get_by_role("button",name="点位布置").click()
+    page.locator("#panel select#choose").select_option(label="G01　市集摊位 1")
+    page.get_by_role("button",name="编辑点位").click()
+    page.locator("#p-x").fill("99")
+    page.get_by_role("button",name="保存点位").click()
+    expect(page.locator("#review")).to_have_class("attention")
+    page.locator("#review").click()
+    expect(page.locator("#dialogBody")).to_contain_text("G01 超出可放范围")
+    page.screenshot(path=str(out/"05-invalid-input.png"),full_page=True)
+    mobile=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1)
+    mobile.goto(base,wait_until="networkidle")
+    expect(mobile.locator("#panel")).to_be_visible()
+    mobile.screenshot(path=str(out/"06-mobile.png"),full_page=True)
+    assert not errors, errors
+    print(json.dumps({"errors":errors,"desktop":page.title(),"screenshots":len(list(out.glob("*.png")))},ensure_ascii=False))
+    browser.close()

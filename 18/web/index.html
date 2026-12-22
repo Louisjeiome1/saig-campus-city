@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#084e45">
+  <title>陶仙居 · 店主账本</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="gate" class="entrance" hidden>
+    <div class="welcome">
+      <section class="sign">
+        <div class="brand"><span class="seal" aria-hidden="true">陶</span>陶仙居</div>
+        <h1>鱼籽炸酱面<br>店主账本</h1>
+        <p>收工记一笔，明早照单备料。</p>
+        <canvas class="art" width="1040" height="620" aria-hidden="true"></canvas>
+      </section>
+      <section class="access">
+        <div class="switch" aria-label="账户操作">
+          <button id="create" aria-pressed="true">创建账本</button>
+          <button id="login" aria-pressed="false">登录账本</button>
+        </div>
+        <form id="account" autocomplete="off">
+          <label for="alias">账本别名</label>
+          <input id="alias" autocomplete="off" placeholder="例如  江岸小店" required minlength="2" maxlength="20">
+          <label for="password">专用口令</label>
+          <input id="password" type="password" placeholder="至少 8 位，请自行保管" autocomplete="new-password" required minlength="8" maxlength="80">
+          <label id="sampleLabel" class="check"><input id="samples" type="checkbox" checked> 生成过去 30 天的模拟流水</label>
+          <p class="error" id="authError" role="alert"></p>
+          <button id="enter" class="primary wide" type="submit">创建并打开</button>
+        </form>
+        <p class="small privacy"><span data-icon="lock"></span>账本按账户隔离，仅存本机。请使用虚拟别名、专用口令和模拟数据。</p>
+      </section>
+    </div>
+  </main>
+  <div id="book" hidden>
+    <header>
+      <div class="shell top">
+        <div class="brand"><span class="seal" aria-hidden="true">陶</span>陶仙居 <span class="subbrand">店主账本</span></div>
+        <nav aria-label="店主工具">
+          <button data-view="desk" aria-current="page"><span data-icon="pen"></span>记一笔</button>
+          <button data-view="reports"><span data-icon="chart"></span>日报周报</button>
+          <button data-view="prep"><span data-icon="basket"></span>明日备料</button>
+        </nav>
+        <div class="owner"><span data-icon="lock"></span><span id="who"></span><button id="exit" class="link">退出</button></div>
+      </div>
+    </header>
+    <main class="shell">
+      <div id="dateRow" class="heading">
+        <div>
+          <h1 id="heading" tabindex="-1">今日账台</h1>
+          <span id="dayname"></span>
+        </div>
+        <div class="dateTools">
+          <button id="prev" aria-label="前一天"><span data-icon="prev"></span></button>
+          <input type="date" id="day" min="2000-01-01" aria-label="营业日">
+          <button id="next" aria-label="后一天"><span data-icon="next"></span></button>
+          <button id="today">今天</button>
+        </div>
+      </div>
+      <p id="globalError" class="error" role="alert"></p>
+      <section id="desk" class="desk">
+        <div class="card composer">
+          <div class="banner">
+            <div><h2>一句话记账</h2><p>销售和进货，可以一起说。</p></div>
+            <canvas width="1040" height="620" class="art" aria-hidden="true"></canvas>
+          </div>
+          <div class="write">
+            <div class="paper">
+              <textarea id="utterance" maxlength="240" rows="3" aria-label="输入销售或进货" placeholder="例如，卖了十二碗鱼籽面、五个卤蛋，进了两斤半猪肉，花了四十元。" spellcheck="false"></textarea>
+              <div class="row">
+                <button class="voice" id="voice"><span data-icon="mic"></span>语音输入</button>
+                <button class="link" id="erase">清空</button>
+              </div>
+            </div>
+            <div class="examples"><span>试填</span><button data-example="卖了十二碗鱼籽面，五个卤蛋">午市销售</button><button data-example="进了两公斤面条，每公斤六元，半斤小葱">早市进货</button><button data-example="卖了八碗热干面，三杯豆浆，进了两斤半猪肉共四十元">混合记账</button></div>
+            <p id="parseError" class="error" role="alert"></p>
+            <div class="row actions">
+              <button class="link" id="manual"><span data-icon="pen"></span>手动填单</button>
+              <button class="primary" id="split">拆单核对<span data-icon="next"></span></button>
+            </div>
+          </div>
+          <div class="hint"><span>未报金额时按参考价计算，确认前可改。</span><button id="prices" class="link">查看价目表</button></div>
+        </div>
+        <section class="card journal">
+          <div class="row"><h2>当日流水 <span id="count"></span></h2><button id="seeDay" class="link">看日报<span data-icon="next"></span></button></div>
+          <div id="quick"></div>
+          <div id="journal"></div>
+        </section>
+      </section>
+      <section id="reports" hidden>
+        <div class="row reportTop">
+          <div class="switch" aria-label="报告周期">
+            <button id="daily" aria-pressed="true">日报</button>
+            <button id="weekly" aria-pressed="false">周报</button>
+          </div>
+          <span id="range"></span>
+        </div>
+        <div id="reportData"></div>
+      </section>
+      <section id="prep" hidden>
+        <div class="heading">
+          <div><h1 tabindex="-1">明日备料</h1><span id="tomorrow"></span></div>
+          <label class="weather">次日天气（选填）
+            <select id="weather"><option>未选择</option></select>
+          </label>
+        </div>
+        <div id="plan"></div>
+      </section>
+      <footer><span>陶仙居鱼籽炸酱面 · 虚拟经营数据</span><span>仅本机保存 · 离开前请退出</span></footer>
+    </main>
+  </div>
+  <dialog id="check" aria-labelledby="checkTitle">
+    <div class="modalHead"><h2 id="checkTitle">核对流水</h2><button data-close aria-label="关闭核对单"><span data-icon="close"></span></button></div>
+    <div class="modalBody">
+      <p id="original"></p>
+      <div id="lines"></div>
+      <button id="addLine" class="link"><span data-icon="plus"></span>再加一项</button>
+      <div id="totals" class="totals"></div>
+      <p class="small">改数量会按当前单价重算，实际收付有变化可直接改小计。</p>
+      <p class="error" role="alert" id="saveError"></p>
+    </div>
+    <div class="modalFoot"><button data-close class="secondary">返回修改</button><button id="save" class="primary">确认入账</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle" class="sm">
+    <div class="modalHead"><h2 id="confirmTitle"></h2></div>
+    <p class="modalBody" id="confirmText"></p>
+    <div class="modalFoot"><button data-close class="secondary" id="cancelConfirm" autofocus>取消</button><button id="agree" class="primary"></button></div>
+  </dialog>
+  <dialog id="priceList" aria-labelledby="priceTitle">
+    <div class="modalHead"><h2 id="priceTitle">店内参考价</h2><button data-close aria-label="关闭价目表"><span data-icon="close"></span></button></div>
+    <div class="modalBody">
+      <p>可说“每斤十五元”或“花了四十元”。多项请逐项报金额。面条按斤进，成品面按碗卖。</p>
+      <div id="catalog"></div>
+    </div>
+  </dialog>
+  <dialog id="microphone" class="sm" aria-labelledby="voiceTitle">
+    <div class="modalHead"><h2 id="voiceTitle">语音输入</h2><button data-close aria-label="关闭语音"><span data-icon="close"></span></button></div>
+    <div class="modalBody">
+      <div class="micSign"><span data-icon="mic"></span></div>
+      <p>只说虚拟流水，例如“卖了十二碗鱼籽炸酱面”。每次最长 15 秒，转写完成后可以改字。</p>
+      <label for="engine">选择本机识别方式</label>
+      <select id="engine">
+        <option value="windows">Windows 普通话离线识别</option>
+        <option value="browser">浏览器端侧识别（需已有中文包）</option>
+      </select>
+      <p id="where" class="small"></p>
+      <p id="listening" role="status"></p>
+    </div>
+    <div class="modalFoot"><button data-close class="secondary">改用打字</button><button id="speak" class="primary">同意并开始</button></div>
+  </dialog>
+  <div role="status" id="notice" hidden></div>
+  <noscript>请启用 JavaScript 后打开本机账本。</noscript>
+</body>
+</html>

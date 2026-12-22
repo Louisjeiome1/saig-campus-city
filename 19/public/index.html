@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚拟面馆 · 评价练习室</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="assistant.js"></script>
+<script defer src="platform.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>面</b><div>虚拟面馆<small>门店练习版</small></div></div>
+    <nav><button id="all">全部评价</button><button id="pending">待回复</button><button id="sent">已回复</button></nav>
+    <div class="mode" id="mode">本机独立演示</div>
+    <button class="primary" id="feeds">导入练习</button>
+  </div>
+</header>
+<main>
+  <div class="line heading">
+    <h1 id="title">评价收件箱</h1><span id="count"></span>
+    <div class="line settings">
+      <button class="quiet" id="sound" aria-pressed="true">提示音已开</button>
+      <button class="quiet" id="desktop">开启桌面提醒</button>
+      <button class="quiet" id="summary">店主汇总</button>
+    </div>
+  </div>
+  <section id="platformBar"><b>模拟评价 · 仅限本地练习</b>
+    <span id="order"></span><span id="syncState" role="status"></span></section>
+  <div id="warningBar" class="line" hidden>
+    <div role="alert" aria-atomic="true"><strong id="warningText"></strong><span id="urgency"></span></div>
+    <button id="alert">优先处理 ›</button>
+  </div>
+  <div id="work">
+    <section class="inbox">
+      <div id="filters"></div>
+      <div id="list"></div>
+    </section>
+    <section id="editor" hidden>
+      <div id="review">
+        <div class="line"><span id="label"></span><span id="number"></span><select aria-label="调整分类" id="category"><option value="" disabled>调整分类</option><option>好评</option><option>中评</option><option>差评</option></select></div>
+        <h2 id="quote"></h2>
+        <div id="tags"></div>
+        <p id="deadline" hidden></p>
+        <figure><img src="bowl.png" alt=""><figcaption>AI 生成插画</figcaption></figure>
+      </div>
+      <div class="compose">
+        <div class="line editorBar"><h3 id="editorTitle">回复草稿</h3><span id="draftStatus" role="status"></span><button class="quiet" id="change">↻ 换一版</button></div>
+        <div id="recovery" hidden>
+          <label for="offer">补救方案</label>
+          <select id="offer" aria-describedby="offerHint">
+            <option value="">致歉并改进</option>
+            <optgroup label="代金券">
+              <option>5元代金券</option><option>10元代金券</option><option>20元代金券</option>
+            </optgroup>
+            <optgroup label="赠送菜品">
+              <option value="财鱼烧卖">赠送财鱼烧卖</option><option value="蒸饺">赠送蒸饺</option>
+              <option value="糊汤粉">赠送糊汤粉</option><option value="鱼籽酱拌面">赠送鱼籽酱拌面</option>
+            </optgroup>
+          </select>
+          <span id="offerHint">仅添加到回复，需店主另行兑现</span>
+        </div>
+        <textarea autocomplete="off" spellcheck="false" id="reply" maxlength="300" aria-label="回复内容"></textarea>
+        <p id="offerLine" role="status" hidden></p>
+        <div class="line hint"><span id="privacy" role="status"></span><span id="length"></span></div>
+        <div class="line actions"><span id="saveState"></span><button id="next">下一条</button><button id="check" class="primary">预览并确认</button></div>
+      </div>
+    </section>
+    <section id="empty" hidden>当前分类下没有评价</section>
+  </div>
+  <footer>仅使用虚构练习文本。经店主确认后模拟回复，记录保存在本机。草稿仅在本浏览器保存。插画由 AI 辅助绘制。<span id="storage"></span></footer>
+</main>
+<dialog id="feedDialog" aria-label="练习导入">
+  <h2>添加模拟反馈</h2>
+  <p>请仅使用虚构内容。每行一条，系统将按内容去重，疑似隐私内容会拦截。旧草稿与回复记录继续保留。</p>
+  <textarea id="batch" maxlength="8000" rows="6" aria-label="模拟反馈内容" placeholder="例如，面很香，可惜漏了卤蛋"></textarea>
+  <p id="feedResult" role="alert"></p>
+  <div class="line"><button data-close>关闭</button><button class="primary" id="addFile">导入并分类</button></div>
+</dialog>
+<dialog id="summaryDialog" aria-label="店主汇总">
+  <h2>店主汇总</h2><div id="stats"></div>
+  <p>模拟记录只在当前浏览器对应的本机账户可见。此处只展示分类统计和回复进度。</p>
+  <div class="line"><button data-close>返回</button></div>
+</dialog>
+<dialog id="reminder" aria-labelledby="reminderTitle">
+  <h2 id="reminderTitle">差评待回复</h2>
+  <div id="dueList"></div>
+  <p>请在发布后 2 小时内回复。前 30 分钟每 5 分钟提醒，之后每 30 分钟提醒，直至确认已回复。</p>
+  <div class="line"><button data-close>稍后处理</button><button class="primary" id="handleNow">立即处理</button></div>
+</dialog>
+<dialog id="confirm">
+  <h2>店主确认回复</h2>
+  <p id="target"></p>
+  <blockquote id="preview"></blockquote>
+  <p id="offerReminder" hidden>请确认能兑现所选方案，发布后由店主安排发放。</p>
+  <p id="confirmHint">确认后写入本地模拟记录并停止这条提醒。</p>
+
+  <div class="line"><button data-close>返回修改</button><button class="primary" id="send">确认模拟回复</button></div>
+</dialog>
+<dialog id="replace">
+  <h2>重新生成回复？</h2>
+  <p>这会替换你手动编辑的草稿。</p>
+  <div class="line"><button data-close>保留原稿</button><button class="primary" id="regenerate">替换草稿</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>

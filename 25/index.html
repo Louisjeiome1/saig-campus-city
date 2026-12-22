@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f2">
+  <title>墨以图审 · 图片标识与版权自查</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/register.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="container row">
+      <div class="brand"><span class="seal" aria-hidden="true">墨</span>墨以图审</div>
+      <span class="local">仅本机处理</span>
+      <button id="openLog" class="plain">来源台账 <b id="count">0</b></button>
+      <button id="help" class="plain">使用说明</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="title row">
+      <div>
+        <h1>图片标识与版权自查</h1>
+        <p class="hint" id="limits">拖入静态 PNG、JPEG 或 WebP，每张 ≤ 16 MB，最多 20 张。</p>
+      </div>
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <button id="choose" class="primary" aria-describedby="limits"><span aria-hidden="true">＋</span> 选择图片</button>
+    </div>
+    <div id="message" role="alert" hidden></div>
+    <div class="desk">
+      <section class="viewer" aria-label="原图预览">
+        <div class="bar row">
+          <span id="fileName"></span>
+          <button id="zoom" class="plain" disabled>放大原图 <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="stage" id="stage">
+          <button class="art" id="art" aria-label="放大查看原图" hidden>
+            <img id="image" alt="当前图片">
+            <span id="box" hidden></span>
+          </button>
+          <p id="placeholder">正在打开图片…</p>
+        </div>
+        <div class="row fileinfo">
+          <span id="dimensions"></span>
+          <button class="plain" id="retry">重新检查</button>
+        </div>
+        <div class="tray">
+          <div class="row">
+            <h2 id="trayTitle">试用样例</h2>
+            <span id="progress" aria-live="polite"></span>
+            <button class="plain" id="reset" hidden>清空并返回样例</button>
+          </div>
+          <div id="queue" aria-label="图片列表"></div>
+        </div>
+      </section>
+      <section class="inspector" aria-label="图片检查">
+        <nav id="tabs" aria-label="检查项目">
+          <button data-tab="visible" aria-pressed="true">显式检查</button>
+          <button data-tab="meta" aria-pressed="false">隐式标识</button>
+          <button data-tab="source" aria-pressed="false">版权自查</button>
+        </nav>
+        <div id="loading" class="content" role="status">正在读取像素并运行本机 OCR…</div>
+        <div id="visible" class="content" hidden>
+          <div class="outcome" id="outcome">
+            <span id="indicator" aria-hidden="true"></span>
+            <div><h2 id="verdict"></h2><p id="reason"></p></div>
+          </div>
+          <div id="found" hidden>
+            <dl id="evidence">
+              <div><dt>识别原文</dt><dd id="phrase"></dd></div>
+              <div><dt>所在位置</dt><dd id="location"></dd></div>
+              <div><dt>估计字高占短边</dt><dd id="height"></dd></div>
+            </dl>
+            <p id="flags" class="warn" hidden></p>
+          </div>
+          <details id="words"><summary>查看 OCR 原文</summary><pre id="lines"></pre></details>
+          <div class="line row">
+            <span>隐式标识</span>
+            <button id="metaLink" class="plain"></button>
+          </div>
+          <label for="human">人工复核</label>
+          <select id="human">
+            <option>待人工复核</option><option>确认有显式标识</option><option>确认未见显式标识</option><option>无法确定，需复查</option>
+          </select>
+          <p class="hint">复核意见随来源登记保存。请核对提示文字是否清晰、位于边角且字高达到短边的 5%。</p>
+          <button id="sourceLink" class="primary wide">登记素材来源</button>
+        </div>
+        <div id="meta" class="content" hidden>
+          <h2 id="metaTitle"></h2>
+          <div id="records"></div>
+          <p id="locked" class="warn" hidden></p>
+          <form id="writeForm">
+            <p class="hint">为有权首次标注的图片创建副本。保留原图、原有像素及其他元数据。</p>
+            <label for="labelType">生成合成属性</label>
+            <select id="labelType" required>
+              <option value="">请选择属性</option>
+              <option value="1">1 · 属于人工智能生成合成内容</option>
+              <option value="2">2 · 可能为人工智能生成合成内容</option>
+              <option value="3">3 · 疑似为人工智能生成合成内容</option>
+            </select>
+            <label for="producer">生成服务提供者名称或编码</label>
+            <input id="producer" required maxlength="96" placeholder="例如 Demo-Studio">
+            <label for="number">内容制作编号</label>
+            <input id="number" required maxlength="96" placeholder="由提供者分配的唯一编号">
+            <p class="hint">首次写入时，传播者与传播编号分别沿用以上两项。仅填真实信息或演示样例。</p>
+            <label class="check"><input type="checkbox" id="confirmed" required>我有权为这张图首次填写标识</label>
+            <button id="write" class="primary wide">写入副本并回读</button>
+          </form>
+          <p id="writeStatus" role="status" hidden></p>
+          <div id="downloadBox" hidden>
+            <div id="copyRecords"></div>
+            <button id="download" class="primary wide">下载带标识副本</button>
+          </div>
+          <p class="hint">隐式标识写入 XMP。重新选择下载的副本可核验。转码或社交平台压缩可能使元数据丢失。</p>
+        </div>
+        <div id="source" class="content" hidden>
+          <h2>素材与使用授权</h2>
+          <form id="sourceForm">
+            <label for="work">作品名称</label>
+            <input id="work" maxlength="120" required>
+            <label for="sourceText">素材、作者与出处</label>
+            <textarea id="sourceText" required maxlength="2000" rows="3" placeholder="逐项填写图片、字体、纹理的作者、链接或生成工具"></textarea>
+            <div class="pair">
+              <div><label for="scope">用途</label>
+                <select id="scope"><option>待确定</option><option>内部试用</option><option>公开展示</option><option>商业使用</option></select>
+              </div>
+              <div><label for="rights">授权情况</label>
+                <select id="rights"><option>待核实</option><option>自有原创</option><option>已获许可</option><option>公共领域</option><option>未获授权</option></select>
+              </div>
+            </div>
+            <label for="proof">授权凭证或依据</label>
+            <input id="proof" maxlength="300" placeholder="合同编号、许可网址、创作底稿等">
+            <label class="check"><input type="checkbox" id="usage">已核对用途、期限和改编权限</label>
+            <label class="check"><input type="checkbox" id="third">已核对署名、肖像、商标与字体授权</label>
+            <p id="risk" class="warn" role="status"></p>
+            <button class="primary wide" id="save">保存本地登记</button>
+          </form>
+          <p id="saveStatus" role="status" hidden></p>
+          <p class="hint">每张原图按 SHA-256 关联一条登记。保存后可从本机当前浏览器的来源台账导出。</p>
+        </div>
+      </section>
+    </div>
+    <footer>图片标识初筛参考 GB 45438—2025。请结合原图与授权凭证复核，发布生成合成内容时主动声明并使用平台标识功能。</footer>
+  </main>
+  <dialog id="zoomDialog">
+    <div class="row"><h2>原图复核</h2><button class="plain" id="scale">原始大小</button><button class="plain" data-close>关闭</button></div>
+    <div id="zoomView"><img id="zoomImage" alt="原图复核视图"></div>
+  </dialog>
+  <dialog id="ledger">
+    <div class="row"><h2>来源台账</h2><button class="primary" id="export">导出 CSV</button><button class="plain" data-close>关闭</button></div>
+    <p class="hint">记录保存在当前浏览器和端口。清除网站数据前请导出。重新选择同一张原图可更新登记。</p>
+    <p id="storageNotice" role="alert" hidden></p>
+    <div id="entries"></div>
+  </dialog>
+  <dialog id="guide">
+    <div class="row"><h2>如何使用</h2><button class="plain" data-close>关闭</button></div>
+    <h3>检查画面</h3>
+    <p>选择图片自动检查，或点击样例。样例为本地绘制的测试图，图中文字、服务商和编号用于演示。点击原图放大核实。</p>
+    <p>本机简体中文 OCR 查找“AI / 人工智能”和“生成 / 合成”。颜色完全一致的画面按像素判断。只读到部分文字、否定语境或无法识读时请人工复核。</p>
+    <h3>核对隐式标识</h3>
+    <p>对照提供方资料查看 TC260 字段。已识别到的标识和特殊凭据仅供读取。生成属性请以作品实际情况为准。</p>
+    <h3>检查授权</h3>
+    <p>逐项核对素材出处、使用范围、期限和署名要求，填写复核意见后保存。来源台账供本地追溯，权利归属仍需依据凭证确认。</p>
+    <p class="hint">依据《人工智能生成合成内容标识办法》第四、五、十条，GB 45438—2025 第 5.2、6.1 节和附录 E，TC260-PG-20259A 第 6 节。</p>
+  </dialog>
+</body>
+</html>

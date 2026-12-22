@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>豚豚互助簿 · 同学互助</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip no-print" href="#main">跳到主要内容</a>
+  <header class="head no-print">
+    <div class="shell top">
+      <a class="brand" href="#orders"><span class="logo" aria-hidden="true"><i></i></span>豚豚互助簿</a>
+      <nav aria-label="主导航">
+        <a href="#orders">订单互评</a>
+        <a href="#credit">信用明细</a>
+        <a href="#risk">刷分核查<span id="badge"></span></a>
+        <a href="#rules">公开规则</a>
+      </nav>
+      <span class="local"><i class="lock" aria-hidden="true"></i> 本机演示<span>虚拟同学</span></span>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <section id="orders" class="workspace" hidden>
+      <button id="drawer" class="outline" aria-expanded="false" aria-controls="catalog"></button>
+      <aside id="catalog" aria-label="互助订单列表">
+        <div class="catalog-head">
+          <div class="between"><h2>互助订单</h2><span id="total"></span></div>
+          <label class="search"><span class="glass" aria-hidden="true"></span>
+            <input type="search" id="query" aria-label="搜索订单" placeholder="搜单号、事项或虚拟昵称" maxlength="32" autocomplete="off">
+          </label>
+          <div id="filters" class="filters" role="group" aria-label="按订单状态筛选"></div>
+        </div>
+        <a href="#ticket" class="skip">跳到当前订单</a>
+        <div id="orderList" aria-label="匹配的订单"></div>
+      </aside>
+      <article id="ticket" aria-label="当前订单" tabindex="-1"></article>
+    </section>
+    <section id="credit" hidden></section>
+    <section id="risk" hidden></section>
+    <section id="rules" hidden>
+      <div class="rule-bar no-print">
+        <div id="audit"></div>
+        <div class="rule-buttons">
+          <a class="outline" href="/rules.html" target="_blank" rel="noopener">独立查看</a>
+          <button class="primary" id="print">打印一页规则</button>
+        </div>
+      </div>
+      <div id="ruleContent"></div>
+    </section>
+  </main>
+  <footer class="shell no-print">同学互助专用<span>信用分仅在本机互助场景内使用，不对外提供</span></footer>
+  <div id="notice" role="alert" hidden></div>
+  <dialog id="decisionBox" aria-labelledby="decisionTitle"></dialog>
+</body>
+</html>

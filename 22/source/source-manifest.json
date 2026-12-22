@@ -1,0 +1,32 @@
+{
+  "project": "SAIG-22",
+  "title": "江岸老街文创图案设计助手",
+  "policy": "原创几何矢量，不描摹或虚构历史建筑细节",
+  "ai_markers": {
+    "explicit": "AI 辅助生成 · 矢量重绘",
+    "implicit": "SVG metadata data-ai-assisted=true and PDF metadata /AI_ASSISTED"
+  },
+  "assets": [
+    {
+      "id": "jiang-an-echo",
+      "name": "江面回声",
+      "file": "jiang-an-echo.svg",
+      "origin": "本项目原创几何矢量",
+      "elements": ["波形路径", "圆点", "线段"]
+    },
+    {
+      "id": "wharf-mark",
+      "name": "码头印记",
+      "file": "wharf-mark.svg",
+      "origin": "本项目原创几何矢量",
+      "elements": ["矩形", "圆点", "节拍线"]
+    },
+    {
+      "id": "paper-lantern",
+      "name": "纸灯影",
+      "file": "paper-lantern.svg",
+      "origin": "本项目原创几何矢量",
+      "elements": ["圆环", "光束", "连接线"]
+    }
+  ]
+}

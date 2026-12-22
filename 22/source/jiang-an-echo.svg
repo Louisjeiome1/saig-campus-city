@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 405" width="600" height="405">
+  <title>江面回声 · 江岸老街</title>
+  <metadata data-ai-assisted="true">AI 辅助生成 · 矢量重绘。自有原创几何元素，无外部图片素材，不描摹历史建筑。</metadata>
+  <rect width="600" height="405" fill="#F5ECDD"/>
+  <g fill="none" stroke="#214957" stroke-width="3.2" stroke-linecap="round">
+    <path d="M-20 170 C80 57 120 295 235 182 S410 65 640 182"/>
+    <path d="M-20 215 C85 101 142 340 252 227 S420 113 640 227"/>
+    <path d="M-20 259 C92 150 160 385 267 271 S430 158 640 271"/>
+  </g>
+  <g fill="#D9A35F"><circle cx="110" cy="154" r="11"/><circle cx="290" cy="276" r="6"/><circle cx="438" cy="126" r="14"/><circle cx="520" cy="255" r="7"/></g>
+  <path d="M70 73h74M82 73v38M132 73v38" fill="none" stroke="#D9A35F" stroke-width="2"/>
+  <text x="36" y="54" fill="#214957" font-family="Arial, sans-serif" font-size="20" letter-spacing="2">江岸老街</text>
+  <text x="36" y="78" fill="#214957" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.6">沿江而生 · 把记忆带回家</text>
+  <text x="420" y="374" fill="#214957" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.2">AI ASSISTED · VECTOR REDRAW</text>
+</svg>

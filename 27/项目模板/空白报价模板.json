@@ -1,0 +1,55 @@
+{
+  "format": "SAIG27-v1",
+  "title": "新活动报价单",
+  "number": "BJ-001",
+  "tax": "6",
+  "baseTax": "6",
+  "originalUpper": "",
+  "originalTotal": "",
+  "prices": [
+    {
+      "id": "M01",
+      "name": "桁架喷绘布",
+      "unit": "㎡",
+      "price": "85.00"
+    },
+    {
+      "id": "M02",
+      "name": "高清写真板",
+      "unit": "㎡",
+      "price": "68.00"
+    },
+    {
+      "id": "M03",
+      "name": "立式导视牌",
+      "unit": "套",
+      "price": "145.00"
+    },
+    {
+      "id": "M04",
+      "name": "桌面立牌",
+      "unit": "个",
+      "price": "28.50"
+    },
+    {
+      "id": "M05",
+      "name": "地贴覆哑膜",
+      "unit": "㎡",
+      "price": "56.00"
+    },
+    {
+      "id": "M06",
+      "name": "灯箱画面",
+      "unit": "㎡",
+      "price": "120.00"
+    },
+    {
+      "id": "M07",
+      "name": "安装与撤场",
+      "unit": "项",
+      "price": "680.00"
+    }
+  ],
+  "points": [],
+  "lines": []
+}

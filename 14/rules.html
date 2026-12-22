@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豚豚互助簿 · 一页信用规则</title>
+<style>
+  body.standalone {margin:0; padding:24px 12px; background:#edf4fa}
+  .sheet, .sheet * {box-sizing:border-box}
+  .sheet {max-width:930px; margin:auto; padding:34px 48px; background:white; color:#163451; font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif; border:1px solid #d4e2ed; border-radius:18px}
+  .sheet h1,.sheet h2,.sheet p {margin:0; line-height:inherit; letter-spacing:normal; color:inherit}
+  .sheet h1 {font-size:28px; line-height:1.35}
+  .sheet h2 {color:#125294; font-size:18px; margin:17px 0 4px}
+  .sheet p + p {margin-top:5px}
+  .sheet .mast {display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; padding-bottom:13px; border-bottom:2px solid #2362ae}
+  .sheet .mast b {color:#125294}
+  .sheet .math {font-weight:bold; padding:12px 18px; margin:10px 0; border-left:4px solid #1560b9; background:#eef7ff}
+  .sheet table {width:100%; border-collapse:collapse; font:inherit; margin:7px 0 10px}
+  .sheet th,.sheet td {text-align:left; padding:7px 10px; border:1px solid #b6cce0; vertical-align:top}
+  .sheet th {width:21%; color:#125294; background:#f3f8fd}
+  .sheet .scope {border-top:1px solid #b6cce0; padding-top:12px; margin-top:17px; font-size:14px}
+  .standalone .help {text-align:center; font:14px "Microsoft YaHei UI",sans-serif; color:#365567}
+  @media(max-width:650px) {
+    .sheet {padding:20px 15px; font-size:14px}
+    .sheet h1 {font-size:23px}
+    .sheet th,.sheet td {padding:6px}
+    .sheet th {width:28%}
+  }
+  @page {size:A4 portrait; margin:13mm 15mm}
+  @media print {
+    html,body,body.standalone,main#main,#rules,#ruleContent {margin:0!important; padding:0!important; background:white!important; width:100%!important; max-width:none!important; min-height:0!important}
+    .no-print, .standalone .help, #notice, dialog {display:none!important}
+    .sheet {max-width:none; padding:0; border:0; font-size:10.5pt; line-height:1.55; color:#12273c}
+    .sheet h1 {font-size:19pt}
+    .sheet h2 {font-size:13pt; margin:3.5mm 0 1mm}
+    .sheet .scope {font-size:10pt; margin-top:3mm; padding-top:2mm}
+    .sheet .mast {padding-bottom:2.5mm}
+    .sheet .math {margin:2mm 0; padding:1.8mm 3mm}
+    .sheet th,.sheet td {padding:1.4mm 2mm}
+    .sheet th {width:23%}
+  }
+</style>
+</head>
+<body class="standalone">
+<article class="sheet">
+  <div class="mast"><h1>同学互助信用规则</h1><b>豚豚互助簿　版本 1.0</b></div>
+  <h2>谁能评价，何时公开？</h2>
+  <p>已完成的订单，发起人和接单人各评对方一次。选 1–5 星，可选最多 3 个预设标签。提交后锁定，双方都评完才同时公开。单方评价继续封存。标签和虚拟积分均不影响信用。</p>
+  <h2>哪些订单计入履约？</h2>
+  <p>每笔有效完成给双方各记一次完成，未评或单方已评也算完成。失约只记责任方一次，另一方免责。争议中、核查暂缓或已排除的订单，双方的履约与星级均不计。争议与失约单关闭互评。</p>
+  <h2>信用分怎么算？</h2>
+  <div class="math">
+    <p>履约率 ＝ 有效完成数 ÷（有效完成数 ＋ 本人失约数）</p>
+    <p>信用分 ＝ 70 × 履约率 ＋ 6 × 收到的平均星级</p>
+  </div>
+  <p>只取有效双评订单中对方给自己的星级，按星级总和除以评价数。暂无有效双评时按 3 星。履约分母为零时两项均显示“暂无”。履约率按百分比显示 1 位小数，信用分上限为 100。用原始分数计算，最后才四舍五入到整数。</p>
+  <p><b>算例</b>　完成 8 单，本人失约 1 单，收到 5、4、4 星。履约率为 8/9，显示 88.9%。信用分为 70 × 8/9 ＋ 6 × 13/3，取整得 88 分。</p>
+  <h2>哪些互评需要核查？</h2>
+  <p>按结单时刻滚动查看已完成且双方已评的订单。窗口包含首尾时刻，命中窗口内的相关订单都标记，多次命中同一单只处理一次。</p>
+  <table aria-label="三种刷分风险识别条件">
+    <tr><th scope="row">同伴反复互评</th><td>同两人在 7 天（168 小时）内双评至少 3 单。互换角色也累计，星级不限。</td></tr>
+    <tr><th scope="row">集中收满星</th><td>同一接单人在 60 分钟内与至少 4 名不同发起人互给五星，仅标记这些双五星单。</td></tr>
+    <tr><th scope="row">三人循环互捧</th><td>24 小时内，三人按发起人到接单人形成甲→乙、乙→丙、丙→甲，三单均互给五星，先后不限。</td></tr>
+  </table>
+  <p>命中仅触发复核，整单暂缓计入。逐单核实正常可恢复，确认异常则排除，也可退回待复核。复核保留原始命中依据，结论只影响所选单，双方同步重算。</p>
+  <p class="scope"><b>使用范围</b>　仅供本机虚拟同学互助。信用分只在互助场景内使用，不对外提供。此页只说明规则与虚构算例。</p>
+</article>
+<p class="help">按 Ctrl + P，选择 A4 纵向打印。</p>
+</body>
+</html>

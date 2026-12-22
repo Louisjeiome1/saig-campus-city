@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顺路带饭｜豚豚互助</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="river.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <canvas id="mark" width="100" height="100" aria-hidden="true"></canvas>
+    <strong>豚豚互助</strong>
+    <div class="links">
+      <button data-do="people">同学名册</button>
+      <button data-do="history">我的订单</button>
+      <button data-do="new" class="primary">再发一单</button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="banner">
+    <div><h1>今天，谁顺路带份饭？</h1><p>说出想吃的、交接地点、时间和跑腿费。</p></div>
+    <canvas id="river" width="1160" height="420" aria-label="AI 辅助绘制的江豚和长江大桥"></canvas>
+    <small>AI 生成插画</small>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <div class="desk">
+    <section id="board" aria-label="当前互助单"><p>正在打开校园互助单…</p></section>
+    <aside aria-label="协商消息">
+      <div class="heading"><h2>豚豚对话</h2><button id="export" data-do="export" hidden>导出消息</button></div>
+      <div aria-live="polite" id="thread"></div>
+    </aside>
+  </div>
+  <footer>校园沙盒 · 全部同学与楼栋均为虚构。仅用虚拟积分，每单最多 50 分。</footer>
+</main>
+<dialog aria-labelledby="popTitle">
+  <div class="heading"><h2 id="popTitle"></h2><button data-do="close">关闭</button></div>
+  <div id="pop"></div>
+</dialog>
+</body>
+</html>

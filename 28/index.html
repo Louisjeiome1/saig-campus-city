@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16344d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>勘位 · 施工进度和现场验收打卡</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script src="assets/references.js" defer></script>
+  <script src="comparison.js" defer></script>
+  <script src="records.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M8 6l1.5-2h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8 3h8v4H8zM8 12h8m-8 5h6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5-10 10"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7m-7-7h15"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M4 11a8.8 8.8 0 1 1 1 6M4 5v6h6m2-4v6l3 2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M2 12h20"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12C10 20 4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="container nav">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 13V5h8M25 5h8v8M33 23v8h-8M11 31H3v-8"/><path d="m10 17 6 6L27 12"/></svg>
+        <strong>勘位</strong><span>施工验收</span>
+      </div>
+      <nav aria-label="工作区">
+        <button id="workTab" aria-pressed="true"><svg><use href="#camera"/></svg>现场打卡</button>
+        <button id="reportTab" aria-pressed="false"><svg><use href="#list"/></svg>进度表</button>
+      </nav>
+      <button id="privacy" class="link"><svg><use href="#lock"/></svg>仅存本机</button>
+    </div>
+  </header>
+  <main class="container">
+    <noscript>打卡需要启用 JavaScript，请在本机 Chrome 中打开。</noscript>
+    <div id="failure" class="error" role="alert" hidden></div>
+    <div id="loading" role="status">正在读取本机记录…</div>
+    <section id="banner" aria-label="项目进度" hidden>
+      <div class="project">
+        <div class="project-title">
+          <button id="switch" title="切换或新建项目"><span id="projectName"></span><svg><use href="#down"/></svg></button>
+          <span id="demo">示例项目</span>
+        </div>
+        <div class="progress-line"><span id="ratio"></span><progress id="bar" aria-label="项目完成率" value="0" max="100"></progress><b id="percent"></b></div>
+      </div>
+      <div id="totals"></div>
+    </section>
+
+    <div id="work" hidden>
+      <section id="points" class="panel">
+        <div class="row between">
+          <h2>点位清单 <small id="pointCount"></small></h2>
+          <button class="link" id="add"><svg><use href="#plus"/></svg>新增点位</button>
+        </div>
+        <label class="query"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="搜索编号或点位名称" aria-label="搜索编号或点位名称" maxlength="50"></label>
+        <div id="pointList"></div>
+      </section>
+
+      <section class="panel" id="detail" aria-labelledby="pointName">
+        <div class="mobile-top">
+          <button class="link" id="return"><svg><use href="#back"/></svg><span>点位清单</span></button>
+          <button class="link" id="mobilePrivacy"><svg><use href="#lock"/></svg>仅存本机</button>
+        </div>
+        <div id="blank" hidden>请在清单中新增点位和效果图。</div>
+        <div id="inspection">
+          <div class="row between heading">
+            <h1 id="pointName" tabindex="-1"></h1>
+            <button class="link" id="history"><svg><use href="#clock"/></svg><span>历史记录</span></button>
+          </div>
+          <p id="guidance"></p>
+          <div class="pair">
+            <figure>
+              <figcaption>效果图 <small id="illustration">示意</small></figcaption>
+              <button id="reference" class="preview" aria-label="放大效果图"><img alt="点位效果图"><svg><use href="#expand"/></svg></button>
+            </figure>
+            <figure>
+              <figcaption>现场照片 <small id="photoInfo"></small></figcaption>
+              <button id="field" class="preview" aria-label="放大现场照片" hidden><img alt="点位现场照片"><svg><use href="#expand"/></svg></button>
+              <button id="empty" class="placeholder" aria-label="选取现场照片"><svg><use href="#camera"/></svg><span>等待拍摄</span></button>
+            </figure>
+          </div>
+          <div class="pickers">
+            <button id="take" class="primary"><svg><use href="#camera"/></svg><span>拍照打卡</span></button>
+            <button id="choose" class="secondary"><svg><use href="#photos"/></svg>相册 / 文件</button>
+            <input hidden type="file" id="cameraFile" accept="image/*" capture="environment">
+            <input hidden type="file" id="photoFile" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+          <div id="intro">
+            <div><svg><use href="#focus"/></svg><strong>选图后自动比对</strong></div>
+            <p>按效果图角度拍摄，尽量让主体占比接近。支持 JPG、PNG、WebP，单张 ≤ 24 MB。</p>
+          </div>
+          <button id="samples" class="link">试用样例 <svg><use href="#next"/></svg></button>
+          <div id="analysis" hidden></div>
+          <div id="saved" hidden></div>
+          <div id="editor" hidden>
+            <label for="note">现场备注 <small>选填，最多 160 字</small></label>
+            <textarea rows="2" id="note" maxlength="160" placeholder="例如，右侧灯箱待接电"></textarea>
+          </div>
+          <div class="actions" id="actions" hidden>
+            <button id="discard" class="secondary">取消选图</button>
+            <button id="submit" class="primary"><svg><use href="#check"/></svg>提交打卡</button>
+          </div>
+          <div class="actions" id="reviewActions" hidden>
+            <button id="undo" class="link danger">删除本次打卡</button>
+            <button id="manual" class="secondary"><svg><use href="#list"/></svg>人工复核</button>
+          </div>
+          <button id="removePoint" class="link danger" hidden>移除空点位</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="report" class="panel" hidden>
+      <div class="row between">
+        <h2>负责人进度表</h2>
+        <button id="export" class="primary"><svg><use href="#download"/></svg>导出全部 CSV</button>
+      </div>
+      <div id="filters" class="row" aria-label="筛选点位"></div>
+      <table>
+        <thead><tr><th>点位</th><th>当前状态</th><th>图像初判</th><th>变化面积</th><th>最近打卡</th><th>现场 / 复核记录</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="noResults" class="quiet" hidden></p>
+      <p id="legend"></p>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="row between dialog-title">
+      <h2 id="dialogTitle"></h2>
+      <button id="closeDialog" class="icon" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+    <div id="formError" role="alert" class="error" hidden></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

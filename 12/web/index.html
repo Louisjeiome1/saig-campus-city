@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf5fc">
+  <title>豚豚守密舱 · 同学互助</title>
+  <link rel="icon" href="/tun.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="bar">
+    <div class="wrap toolbar">
+      <h1><img src="/tun.png" alt="" width="44" height="44">豚豚守密舱</h1>
+      <nav aria-label="主人工作台">
+        <button data-nav="chat" aria-current="page"><i class="icon chat"></i>会话守护</button>
+        <button data-nav="rules"><i class="icon sliders"></i>授权设置</button>
+        <button data-nav="history"><i class="icon clock"></i>守护记录</button>
+      </nav>
+      <div class="owner"><span class="local">仅本机模拟</span><span class="persona">主人</span></div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section id="desk" class="desk" aria-label="会话守护" hidden>
+      <aside class="panel contacts" aria-label="虚拟同学">
+        <div class="line"><h2>虚拟同学</h2><span id="count" class="quiet"></span></div>
+        <div id="peers"></div>
+        <div class="frequency" id="frequency"></div>
+        <button class="manage" data-action="blacklist"><i class="icon ban"></i>黑名单<span id="blockedCount"></span><i class="icon right"></i></button>
+      </aside>
+      <section class="panel chatbox" aria-label="当前会话">
+        <div class="chathead" id="chathead"></div>
+        <div id="conversation" tabindex="0" role="region" aria-label="最近三十条来信与处理结果"></div>
+        <form id="composer">
+          <div id="samples" aria-label="填入虚拟场景"></div>
+          <div class="paper">
+            <label for="question" id="prompt" class="sr-only">模拟同学来信</label>
+            <textarea id="question" maxlength="240" rows="2" required autocomplete="off" spellcheck="false"></textarea>
+            <div class="line sendline">
+              <span class="hint"><i class="icon lock"></i>仅用虚构内容<span class="wide">，来信原文不保存</span></span>
+              <button class="primary" id="send" type="submit"><i class="icon send"></i>模拟发送</button>
+            </div>
+          </div>
+          <div class="shortcuts"><span>点击场景可填入示例，支持修改</span><span>Enter 发送 · Shift + Enter 换行</span></div>
+        </form>
+      </section>
+      <aside class="rightcol" aria-label="主人处理区">
+        <div class="scene"><strong>豚豚在守护</strong><span>默认拒绝，逐次授权</span></div>
+        <div id="approval" class="panel" tabindex="-1"></div>
+        <div id="boundary" class="panel"></div>
+      </aside>
+    </section>
+    <section id="rules" class="subpage" aria-label="授权设置" hidden></section>
+    <section id="history" class="subpage" aria-label="守护记录" hidden></section>
+    <p id="loading" role="status">正在打开本机守密舱…</p>
+  </main>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="line modalhead">
+      <h2 id="dialogTitle"></h2>
+      <button class="square" aria-label="关闭" data-action="close"><i class="icon cross"></i></button>
+    </div>
+    <div id="modalBody"></div>
+  </dialog>
+</body>
+</html>

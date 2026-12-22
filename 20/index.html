@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>陶仙居门店视觉 · SAIG #20</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <p class="eyebrow">SAIG #20 · 门店海报与图文</p>
+      <h1>陶仙居门店视觉</h1>
+      <p class="lede">两张 A2 竖版海报、一张菜单图和六张小红书图文。插画由本团队原创脚本绘制，全部输出带 AI 生成标识，价格与门店信息均为虚构演示。</p>
+    </div>
+    <div class="top-actions">
+      <span class="pill">本地文件 · 未发布</span>
+      <a class="btn" href="deliverables/saig-20-visual-kit.zip" download>下载整包</a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="素材分类">
+    <button class="tab is-active" data-tab="posters" aria-selected="true">海报</button>
+    <button class="tab" data-tab="menu" aria-selected="false">菜单</button>
+    <button class="tab" data-tab="social" aria-selected="false">小红书图文</button>
+  </nav>
+
+  <section class="panel is-active" id="posters" aria-label="海报">
+    <div class="panel-head">
+      <div>
+        <h2>A2 竖版海报</h2>
+        <p class="muted">420 × 594 mm · 单页 PDF，印刷前由印厂确认出血和色彩模式</p>
+      </div>
+      <a class="btn alt" href="source/poster-a2-01.svg" download>下载海报 A 源稿</a>
+    </div>
+    <div class="poster-grid" id="poster-list"></div>
+  </section>
+
+  <section class="panel" id="menu" aria-label="菜单">
+    <div class="panel-head">
+      <div>
+        <h2>菜单图</h2>
+        <p class="muted">八道菜来自 #17 的虚构菜单，价格仅用于演示</p>
+      </div>
+      <a class="btn alt" href="source/menu.svg" download>下载菜单源稿</a>
+    </div>
+    <div class="menu-layout">
+      <figure class="menu-preview">
+        <img src="assets/preview/menu.png" alt="菜单图预览，列出八道菜和演示价格">
+        <figcaption>A2 竖版 · 420 × 594 mm</figcaption>
+      </figure>
+      <aside class="card">
+        <h3>八道演示菜</h3>
+        <ol class="dish-list">
+          <li><span>鱼籽炸酱面</span><b>¥18</b></li>
+          <li><span>红烧牛肉面</span><b>¥22</b></li>
+          <li><span>葱油拌面</span><b>¥12</b></li>
+          <li><span>香辣鸡丝面</span><b>¥16</b></li>
+          <li><span>五香卤蛋</span><b>¥3</b></li>
+          <li><span>拍黄瓜</span><b>¥6</b></li>
+          <li><span>桂花酸梅汤</span><b>¥5</b></li>
+          <li><span>热豆浆</span><b>¥4</b></li>
+        </ol>
+        <a class="btn" href="deliverables/menu.pdf" download>下载菜单 PDF</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="social" aria-label="小红书图文">
+    <div class="panel-head">
+      <div>
+        <h2>小红书图文</h2>
+        <p class="muted">六张 1080 × 1440 px 竖图，顺序对应文案</p>
+      </div>
+      <a class="btn alt" href="deliverables/xiaohongshu-01.png" download>下载首图</a>
+    </div>
+    <div class="social-grid" id="social-list"></div>
+    <article class="card caption">
+      <h3>配套文案</h3>
+      <p>下班后来一碗热面。鱼籽、肉酱和面条拌匀，按自己的口味选辣度。堂食和打包都可以，菜单与价格以门店当日公示为准。</p>
+      <p class="muted small">发布时请保留图片中的 AI 生成标识，并由门店确认价格、地址和营业时间。</p>
+    </article>
+  </section>
+
+  <section class="detail-grid">
+    <article class="card">
+      <h3>可编辑源稿</h3>
+      <p class="muted">SVG 源稿可在 Illustrator、Inkscape 或 Figma 中修改文字、颜色与版式。菜品插画已嵌入 SVG，整包另附原始 PNG。</p>
+      <div class="link-list" id="source-list"></div>
+    </article>
+    <article class="card">
+      <h3>素材来源</h3>
+      <p class="muted">菜品和门店插画均由本团队原创脚本绘制，未使用照片、明星或第三方肖像。八道菜名称和价格与 #17 保持一致。</p>
+      <a class="btn alt" href="deliverables/source-manifest.csv" download>下载来源登记表</a>
+    </article>
+    <article class="card">
+      <h3>合规自查</h3>
+      <ul class="check-list">
+        <li>9 份成品和 9 份 SVG 源稿均含“AI 生成示意”标识</li>
+        <li>文案没有“最好、第一、治疗、养生”等极限词和功效词</li>
+        <li>没有明星、真人或第三方品牌标识</li>
+        <li>菜单价格、门店地址和营业时间均为虚构演示</li>
+      </ul>
+      <a class="btn alt" href="deliverables/compliance.json" download>下载自查记录</a>
+    </article>
+  </section>
+
+  <footer class="foot">AI 辅助开发与测试。素材由本团队原创脚本绘制，发布前需要门店确认价格、地址、营业时间和照片授权。</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

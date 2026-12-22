@@ -1,0 +1,4 @@
+asset_id,pattern_name,origin,asset_type,external_source,ai_marker_explicit,ai_marker_implicit,notes
+jiang-an-echo,江面回声,本项目原创几何矢量,SVG,无,AI 辅助生成 · 矢量重绘,SVG metadata,data-ai-assisted=true; 水纹、圆点、线段
+wharf-mark,码头印记,本项目原创几何矢量,SVG,无,AI 辅助生成 · 矢量重绘,SVG metadata,data-ai-assisted=true; 矩形、铆点、节拍线
+paper-lantern,纸灯影,本项目原创几何矢量,SVG,无,AI 辅助生成 · 矢量重绘,SVG metadata,data-ai-assisted=true; 圆环、光束、连接线

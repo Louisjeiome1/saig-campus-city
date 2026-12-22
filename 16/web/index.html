@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>豚豚日记 · 我的豚豚</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/painting.js" defer></script>
+  <script src="/poster.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="header-inner wrap">
+      <a class="brand" href="#home" aria-label="豚豚日记首页"><canvas id="logo" width="122" height="96" aria-hidden="true"></canvas>豚豚日记</a>
+      <nav aria-label="主要页面">
+        <a href="#home" data-nav="home"><i data-icon="home"></i>我的豚豚</a>
+        <a href="#talk" data-nav="talk"><i data-icon="chat"></i>协商现场</a>
+        <a href="#book" data-nav="book"><i data-icon="book"></i>日记本</a>
+      </nav>
+      <div class="header-side">
+        <span><i data-icon="shield"></i>仅本机保存</span>
+        <button id="help" class="icon-button" aria-label="使用说明" title="使用说明"><i data-icon="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><p class="loading">豚豚正在翻开日记本…</p></main>
+  <footer>虚拟校园 · 同学互助与积分仅供演示<span>纸船与江景 · AI 辅助绘制</span></footer>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog id="help-box" aria-labelledby="help-title">
+    <form method="dialog"><button aria-label="关闭说明" class="icon-button"><i data-icon="x"></i></button></form>
+    <h2 id="help-title">和豚豚一起写日记</h2>
+    <h3>先挑性格，再去商量</h3>
+    <p>点选性格会自动保存。每场协商沿用开始时的性格，途中换性格会在下一场生效。</p>
+    <h3>你来决定是否约好</h3>
+    <p>选择下个上课日的时间、公共地点和 0 至 50 虚拟积分。伙伴会根据课表和积分条件回应。你可再提议一次，或确认、婉拒。双方约好只表示达成约定，实际互助仍待进行。</p>
+    <h3>翻阅原话，保存图片</h3>
+    <p>回到协商现场可继续未完成的对话。已结束的协商会写入日记本，可逐句核对、放大预览并保存 PNG。日记本内另附三篇样例。</p>
+    <p class="fine">所有同学、地点和任务均为虚拟。数据保存在此机服务目录，图片由浏览器本地绘制。纸船与江景由 AI 辅助绘制。</p>
+  </dialog>
+  <dialog id="poster-box" aria-label="分享图大图">
+    <form method="dialog"><button class="icon-button" aria-label="关闭大图"><i data-icon="x"></i></button></form>
+    <div id="expanded"></div>
+    <button class="primary" id="save-large"><i data-icon="download"></i>保存分享图</button>
+  </dialog>
+  <noscript>请启用 JavaScript 后在本机打开豚豚日记。</noscript>
+</body>
+</html>

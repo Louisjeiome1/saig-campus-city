@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>江岸印务台 · 印前检查</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>江岸印务台</div>
+    <div class="top-actions">
+      <a href="samples.zip" download="江岸印务样稿.zip">下载样稿与尺寸表</a>
+      <button id="batch" class="main" disabled>导出整批 ZIP</button>
+    </div>
+  </header>
+  <main>
+    <section class="queue" aria-label="印刷队列">
+      <div class="heading"><h1>物料清单</h1><output id="total"></output></div>
+      <div class="tools">
+        <button id="tableButton">导入尺寸表</button>
+        <input id="table" type="file" accept=".csv" hidden>
+        <button id="artButton">选择图片</button>
+        <input id="art" type="file" accept="image/png,image/jpeg" multiple hidden>
+      </div>
+      <p id="hint">UTF-8 CSV，按文件名匹配 PNG 或 JPG</p>
+      <div id="list"></div>
+      <div class="foot">
+        <button id="sample" class="link">重新载入示例</button>
+        <button id="clear" class="link">清空队列</button>
+      </div>
+    </section>
+    <section class="desk" aria-label="印前预览">
+      <div class="previewbar">
+        <b id="previewName">印前预览</b>
+        <label><input type="checkbox" id="guide" checked>显示裁切线</label>
+      </div>
+      <div id="board">
+        <div id="paper" hidden>
+          <img id="image" alt="所选设计稿的居中裁切预览">
+          <div id="trim"><span id="widthMark"></span><span id="heightMark"></span></div>
+        </div>
+        <p id="empty">载入物料中…</p>
+      </div>
+      <div class="legend">
+        <span><i class="red"></i>裁切位置</span><span><i class="white"></i>出血边界</span>
+        <span id="crop"></span>
+      </div>
+    </section>
+    <section class="params" aria-label="印前参数">
+      <h2>成品规格</h2>
+      <fieldset id="fields" disabled>
+        <label>物料编号<input id="code" maxlength="24" autocomplete="off"></label>
+        <div class="dimensions">
+          <label>宽度（mm）<input id="w" type="number" min="30" max="2400" step="0.01"></label>
+          <label>高度（mm）<input id="h" type="number" min="30" max="2400" step="0.01"></label>
+        </div>
+        <label>单边出血（mm）<input id="bleed" type="number" min="1" max="10" step="0.01"></label>
+        <label>材质<input id="material" maxlength="36" autocomplete="off"></label>
+      </fieldset>
+      <h2 class="check">印前检查</h2>
+      <dl>
+        <dt>原图像素</dt><dd id="pixels">—</dd>
+        <dt>含出血尺寸</dt><dd id="full">—</dd>
+        <dt>有效分辨率</dt><dd id="ppi">—</dd>
+      </dl>
+      <p id="status" role="status"></p>
+      <button id="single" class="main" disabled>下载当前 PDF</button>
+      <p class="note">图片在本机内存中处理。图幅比例有差异时，系统居中裁切至出血边界。输出采用 RGB，白纸底。</p>
+    </section>
+  </main>
+  <footer><div id="feedback" role="status"></div><span>印前门槛 300 ppi</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

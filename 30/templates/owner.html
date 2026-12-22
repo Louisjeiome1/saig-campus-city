@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}摊主台 · 市集开张{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='owner.js') }}" defer></script>{% endblock %}
+{% block body_class %}owner{% endblock %}
+{% block body %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">集</span><span>市集开张<small>摊主工作台</small></span></a>
+    <nav aria-label="摊主导航"><a href="#examples">样例摊位</a><a href="#compose">创建店铺</a></nav>
+  </div>
+</header>
+<main id="main" class="site-width">
+  <section class="hero-owner" aria-labelledby="owner-title">
+    <div class="hero-copy">
+      <span class="hero-location"><span aria-hidden="true"></span> OPC 市集</span>
+      <h1 id="owner-title">说三句，<br>今天开张。</h1>
+      <p>写下摊名、出摊地点和商品价格。核对草稿后，发布你的手机店铺和分享二维码。</p>
+      <a class="button button-yellow" href="#compose">开始写摊牌 <span aria-hidden="true">↘</span></a>
+    </div>
+    <figure class="hero-art">
+      <img src="{{ url_for('static', filename='art/market.webp') }}" alt="深蓝市集摊位，黄色和白色遮篷下摆着各式商品">
+      <figcaption>AI 辅助绘制插画</figcaption>
+    </figure>
+  </section>
+
+  <section id="examples" class="examples" aria-labelledby="examples-title">
+    <div class="section-top"><h2 id="examples-title">选个样例试试</h2><p>5 个虚构摊位</p></div>
+    <ul class="sample-grid">
+      {% for shop in samples %}
+        <li class="sample-card" data-theme="{{ shop.theme }}">
+          <div class="sample-thumbnail"><img src="{{ url_for('static', filename='art/' ~ themes[shop.theme].art) }}" alt=""></div>
+          <div class="sample-text"><h3>{{ shop.name }}</h3><p>{{ themes[shop.theme].label }}</p></div>
+          <div class="sample-actions">
+            <button type="button" class="sample-fill" data-sample="{{ shop.id }}" aria-pressed="false">填入示例</button>
+            <a aria-label="逛{{ shop.name }}" href="{{ url_for('storefront', shop_id=shop.id) }}">逛店 <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section id="compose" class="work-section" aria-labelledby="work-title">
+    <div class="section-top"><h2 id="work-title">制作你的摊牌</h2><a id="preview-jump" href="#preview-card" hidden>查看预览</a></div>
+    <div class="work-grid">
+      <div class="work-paper">
+        <form id="pitch-form">
+          <label class="field-heading" for="pitch">用三句话介绍你的摊</label>
+          <textarea id="pitch" name="pitch" maxlength="600" rows="5" required
+            placeholder="我的摊叫巷口咖啡铺。&#10;在 A12 摊，周六 10:00–17:30 开摊。&#10;卖冰美式 16 元/杯、燕麦拿铁 24 元/杯。"></textarea>
+          <div class="form-tail">
+            <span class="muted">请用虚构资料试作，商品只写可核实的信息。</span>
+            <button type="submit" class="button button-blue" id="parse">提取店铺草稿</button>
+          </div>
+          <p class="status" id="parse-state" role="status"></p>
+        </form>
+        <form id="editor" hidden>
+          <h3>核对店铺资料</h3>
+          <div class="fields">
+            <label>摊名<input id="shop-name" required maxlength="30"></label>
+            <label>摊位<input id="shop-location" required maxlength="60"></label>
+            <label>开摊时间<input id="shop-hours" required maxlength="65"></label>
+            <label>插画<select id="shop-theme">{% for name, theme in themes.items() %}<option value="{{ name }}">{{ theme.label }}</option>{% endfor %}</select></label>
+          </div>
+          <label>一句介绍 <span class="muted">选填</span><input id="shop-intro" maxlength="120"></label>
+          <div class="product-heading"><h4>商品和标价</h4><button id="add-item" type="button" class="plain-button">＋ 加商品</button></div>
+          <div id="item-editor"></div>
+          <div class="form-tail"><span class="muted">发布时会生成可再次打开的独立店铺页。</span><button type="submit" class="button button-blue" id="publish">发布店铺</button></div>
+          <p class="status" id="publish-state" role="status"></p>
+        </form>
+      </div>
+      <aside class="preview-panel" aria-label="店铺预览">
+        <div class="preview-heading"><h3>店铺预览</h3><span id="preview-mode">示例</span></div>
+        <div id="preview-card" data-theme="{{ samples[0].theme }}" class="preview-card">
+          <div class="preview-art"><img id="preview-art" src="{{ url_for('static', filename='art/' ~ themes[samples[0].theme].art) }}" alt=""></div>
+          <div class="preview-content">
+            <h4 id="preview-name">{{ samples[0].name }}</h4>
+            <p id="preview-intro">{{ samples[0].intro }}</p>
+            <p id="preview-place">{{ samples[0].location }}</p>
+            <p id="preview-hours">{{ samples[0].hours }}</p>
+            <div id="preview-products">
+              {% for item in samples[0].products %}
+              <div class="preview-product"><span>{{ item.name }}</span><strong>￥{{ item.price }}/{{ item.unit }}</strong></div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <a id="back-editor" href="#editor" hidden>返回修改草稿</a>
+      </aside>
+    </div>
+  </section>
+  {% if published %}
+  <section class="history" aria-labelledby="saved-title">
+    <div class="section-top"><h2 id="saved-title">最近发布</h2></div>
+    <ul class="recent">{% for shop in published %}<li><a href="{{ url_for('storefront', shop_id=shop.id) }}"><strong>{{ shop.name }}</strong><span>{{ shop.location }}</span><span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</main>
+<footer class="site-footer">OPC 市集开张 · 本地赛事演示</footer>
+<dialog id="published" class="share-dialog">
+  <div class="dialog-inner">
+    <div class="dialog-heading"><h2>店铺发布成功</h2><button data-close class="plain-button" type="button" aria-label="关闭">×</button></div>
+    <img id="publish-qr" alt="打开已发布店铺的二维码" width="218" height="218">
+    <label>店铺分享地址<input id="publish-url" readonly></label>
+    <p id="publish-network" class="muted"></p>
+    <div class="dialog-actions">
+      <a id="published-link" class="button button-blue" href="/">打开店铺</a>
+      <a id="download-qr" class="button button-outline" href="/">下载二维码</a>
+      <a id="published-poster" class="button button-yellow" href="/">预览并下载摊位海报</a>
+    </div>
+  </div>
+</dialog>
+<script id="market-data" type="application/json">{{ {"samples": samples, "themes": themes}|tojson }}</script>
+{% endblock %}

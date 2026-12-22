@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ shop.name }} · 市集开张{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='poster.js') }}" defer></script>
+<script src="{{ url_for('static', filename='shop.js') }}" defer></script>
+{% endblock %}
+{% block body_class %}storefront{% endblock %}
+{% block body %}
+<header class="topbar">
+  <div class="topbar-inner">
+    {% if can_edit %}<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">集</span><span>市集开张<small>返回摊主台</small></span></a>
+    {% else %}<span class="brand"><span class="brand-mark" aria-hidden="true">集</span><span>市集开张<small>摊位店铺</small></span></span>{% endif %}
+    <nav aria-label="店铺导航"><a href="#goods">商品</a><a href="#assistant">店铺问答</a><button id="share" class="plain-button share-button" type="button">分享店铺</button></nav>
+  </div>
+</header>
+<main id="main" class="site-width shop-width" data-theme="{{ shop.theme }}">
+  <section class="shop-hero" aria-labelledby="shop-title">
+    <div class="shop-hero-copy">
+      {% if shop.sample %}<div class="shop-tag">虚构样例摊位</div>{% endif %}
+      <h1 id="shop-title">{{ shop.name }}</h1>
+      {% if shop.intro %}<p class="shop-intro">{{ shop.intro }}</p>{% endif %}
+      <dl class="shop-facts"><div><dt>摊位</dt><dd>{{ shop.location }}</dd></div><div><dt>开摊时间</dt><dd>{{ shop.hours }}</dd></div></dl>
+    </div>
+    <figure class="shop-hero-art">
+      <img src="{{ url_for('static', filename='art/' ~ theme.art) }}" alt="{{ theme.label }}摊位插画">
+      <figcaption>AI 辅助绘制插画</figcaption>
+    </figure>
+  </section>
+  <div class="store-columns">
+    <section id="goods" aria-labelledby="goods-title">
+      <div class="section-top"><h2 id="goods-title">摊上商品</h2><p>{{ shop.products|length }} 件</p></div>
+      <ul class="goods">
+        {% for item in shop.products %}
+        <li class="goods-card">
+          <div class="goods-card-copy">
+            <h3>{{ item.name }}</h3>
+            {% if item.detail %}<p>{{ item.detail }}</p>{% else %}<p>规格可到摊位询问。</p>{% endif %}
+            <button type="button" class="plain-button ask-item" data-question="{{ item.name }}多少钱？">问这件商品 <span aria-hidden="true">↗</span></button>
+          </div>
+          <span class="price"><span>￥</span>{{ item.price }}{% if item.unit %}<small>/{{ item.unit }}</small>{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-title" data-api="{{ url_for('ask', shop_id=shop_id) }}">
+      <div class="assistant-header"><h2 id="assistant-title">店铺问答</h2><span>{{ shop.name }}</span></div>
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="店铺问答记录">
+        <div class="bubble answer">您好！可以问我这家摊的商品标价、规格、摊位和开摊时间。</div>
+      </div>
+      <div class="quick-questions" aria-label="常问问题">
+        <button class="quick" type="button" data-question="你们卖什么？">卖什么？</button>
+        <button class="quick" type="button" data-question="在哪个摊位？">在哪儿？</button>
+        <button class="quick" type="button" data-question="几点开摊？">几点开摊？</button>
+      </div>
+      <form id="ask-form" class="ask-form">
+        <label class="sr-only" for="question">输入顾客问题</label>
+        <input id="question" autocomplete="off" maxlength="180" placeholder="输入你的问题" required>
+        <button class="button button-blue" id="send-question" type="submit">发送</button>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">店铺资料由摊主提供 · 赛事演示</footer>
+<a class="mobile-ask button button-blue" href="#assistant">问这家摊</a>
+<script id="poster-data" type="application/json">{{ {"shop": shop, "lan": lan}|tojson }}</script>
+<dialog id="share-dialog" class="share-dialog" aria-label="分享店铺与摊位海报">
+  <div class="dialog-heading"><h2>分享{{ shop.name }}</h2><button data-close class="plain-button" type="button" aria-label="关闭">×</button></div>
+  <div class="dialog-inner">
+    <img id="shop-qr" src="{{ url_for('shop_qr', shop_id=shop_id) }}" alt="打开当前店铺的二维码" width="218" height="218" loading="lazy">
+    <label>店铺分享地址<input id="share-url" value="{{ share_url }}" readonly></label>
+    <p class="muted">{% if lan %}手机和这台电脑连到同一 Wi-Fi 后扫码，电脑需保持店铺程序运行。{% else %}当前地址仅供这台电脑使用。手机扫码请让摊主用局域网方式启动。{% endif %}</p>
+    <div class="dialog-actions"><button class="button button-blue" id="copy-url" type="button">复制地址</button><a class="button button-outline" href="{{ url_for('shop_qr', shop_id=shop_id, download=1) }}">下载二维码</a></div>
+    <p class="status" id="share-state" role="status"></p>
+  </div>
+  <section class="poster-panel" aria-label="摊位海报">
+    <canvas id="poster" role="img" aria-label="包含店名、摊位、开摊时间、商品价目和店铺二维码的海报" hidden></canvas>
+    <p id="poster-state" class="muted" role="status">正在生成摊位海报…</p>
+    <button id="save-poster" class="button button-blue" type="button" disabled>下载摊位海报</button>
+  </section>
+</dialog>
+{% endblock %}

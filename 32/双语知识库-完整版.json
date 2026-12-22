@@ -1,0 +1,1390 @@
+{
+  "sample_guest_policy": {
+    "label_zh": "赛事演示须知",
+    "label_en": "Sample guest policy",
+    "time_zone": "Asia/Shanghai",
+    "policies": {
+      "checkin": {
+        "starts_at": "14:00",
+        "floor": "1F",
+        "desk": "lobby_front_desk"
+      },
+      "checkout": {
+        "deadline": "12:00",
+        "deadline_is_exclusive": true,
+        "day": "departure_day",
+        "floor": "1F",
+        "desk": "front_desk",
+        "return_key_card": true,
+        "previous_evening_requires_confirmation": true
+      },
+      "early": {
+        "normal_checkin_ref": "checkin",
+        "requires_room_ready_check": true,
+        "waiting_option_ref": "luggage"
+      },
+      "late": {
+        "front_desk_staffed_24_hours": true,
+        "floor": "1F",
+        "contact_in_advance": true,
+        "applies_to": [
+          "late_night",
+          "after_midnight"
+        ],
+        "booking_hold_requires_confirmation": true
+      },
+      "luggage": {
+        "when": [
+          "before_check_in",
+          "departure_day"
+        ],
+        "floor": "1F",
+        "desk": "front_desk",
+        "opens_at": "07:00",
+        "closes_at": "22:00",
+        "pickup_before": "22:00",
+        "same_day_pickup": true,
+        "requires_space_confirmation": true
+      },
+      "extend": {
+        "request_before": "12:00",
+        "availability": "depends_on_same_day_room_availability",
+        "latest_time_and_fee_require_confirmation": true
+      },
+      "breakfast_hours": {
+        "opens_at": "07:00",
+        "closes_at": "10:00",
+        "days": "daily",
+        "floor": "1F",
+        "venue": {
+          "zh": "庭院餐厅",
+          "en": "Courtyard Restaurant"
+        },
+        "direction": "left_as_you_enter_lobby"
+      },
+      "included": {
+        "depends_on": "booked_rate_plan",
+        "check": "meal_details_in_booking_confirmation",
+        "front_desk_can_verify": true
+      },
+      "takeaway": {
+        "request_via": "front_desk",
+        "front_desk_confirms": [
+          "availability",
+          "pickup_time",
+          "pickup_location"
+        ]
+      },
+      "wifi": {
+        "ssid": "Bagong-Guest",
+        "password_location": "inside_key_card_sleeve",
+        "connection_help": "front_desk"
+      },
+      "lift": {
+        "floor": "1F",
+        "starting_point": "lobby_front_desk",
+        "direction": "turn_right",
+        "position": "end_of_corridor"
+      },
+      "laundry": {
+        "service": "self_service_laundry",
+        "floor": "2F",
+        "position": "beside_guest_elevators",
+        "opens_at": "08:00",
+        "closes_at": "22:00",
+        "days": "daily"
+      },
+      "gym": {
+        "floor": "2F",
+        "position": "end_of_corridor",
+        "opens_at": "07:00",
+        "closes_at": "21:00",
+        "days": "daily",
+        "entry": "key_card",
+        "reservation_required": false
+      },
+      "towels": {
+        "request_via": "front_desk",
+        "front_desk_confirms": [
+          "room_delivery_or_pickup",
+          "pickup_location_if_needed"
+        ]
+      },
+      "repair": {
+        "request_via": "front_desk",
+        "staff_checks_problem_before_confirming": [
+          "repair",
+          "other_arrangements"
+        ]
+      },
+      "documents": {
+        "show_in_person": true,
+        "floor": "1F",
+        "desk": "lobby_front_desk",
+        "accepts_document_numbers_in_chat": false,
+        "accepts_document_images_in_chat": false
+      },
+      "rooms": {
+        "availability": "live_front_desk_check",
+        "requires_front_desk_confirmation": true
+      }
+    }
+  },
+  "entries": [
+    {
+      "id": "checkin",
+      "title": ["入住时间", "Check-in"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "checkin"
+      },
+      "aliases_zh": [
+        "几点可以入住？",
+        "办入住去哪儿？",
+        "入住时间？",
+        "我得先安排下午的行程，最早几点能按正常流程办入住？",
+        "到酒店以后，我该去哪里办房卡？"
+      ],
+      "aliases_en": [
+        "What time can I check in?",
+        "Where do I go to check in?",
+        "Check-in time?",
+        "I'm planning my afternoon. When does regular check-in start?",
+        "I've just pulled up. Where should I go to get my key card?"
+      ],
+      "answer_zh": "赛事演示须知｜14:00 起可以办理入住。到了以后，请到一楼大堂前台。",
+      "answer_en": "Sample guest policy. Check-in starts at 2 pm. When you arrive, head to the front desk in the lobby (1F).",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "checkout",
+      "title": ["退房时间", "Check-out"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "checkout"
+      },
+      "aliases_zh": [
+        "几点退房？",
+        "退房最晚到啥时候？",
+        "退房在哪儿办？",
+        "房卡走的时候交给谁？",
+        "我们一早就得走，离店时要做什么？"
+      ],
+      "aliases_en": [
+        "What time is check-out?",
+        "What's the latest I can check out?",
+        "Where do I check out?",
+        "Where should I drop off my key card?",
+        "We're leaving first thing. What do we need to do before we go?"
+      ],
+      "answer_zh": "赛事演示须知｜请在离店当天中午 12:00 前到一楼前台退房并交还房卡。前台 24 小时有人，清早也能办理。想在前一晚办手续，请先联系前台确认。",
+      "answer_en": "Sample guest policy. Check out before noon on your departure day and return your key card to the front desk on 1F. The desk is open 24 hours, so you can check out early in the morning. Ask the team first if you’d like to settle up the night before.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "early",
+      "title": ["提前入住", "Early arrival"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "early"
+      },
+      "aliases_zh": [
+        "能提前入住吗？",
+        "我已经到门口了，有没有可能先办入住？",
+        "早到能进房吗？",
+        "火车到得比预想早，能帮我问问房间好了没有？",
+        "累坏了，下午两点前能不能让我先上楼休息？"
+      ],
+      "aliases_en": [
+        "Can I check in early?",
+        "I've just arrived. Any chance the room is ready?",
+        "Early check-in possible?",
+        "My train got in early. Could someone check if my room is ready?",
+        "I'm worn out. Is there any chance I could get into my room before 2 pm?"
+      ],
+      "answer_zh": "赛事演示须知｜如果您在 14:00 前到，可以点「联系前台」查房间是否已备好。要是还得等，也可以请前台看看有没有空位寄存行李。",
+      "answer_en": "Sample guest policy. Arriving before 2 pm? Tap “Contact the front desk” to see if your room is ready. If it needs a little more time, the team can also check if there's space for your bags.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "early"
+    },
+    {
+      "id": "late",
+      "title": ["深夜抵达", "Late arrival"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "late"
+      },
+      "aliases_zh": [
+        "半夜到还能办入住吗？",
+        "凌晨到店，房间会给我留着吗？",
+        "晚到怎么办？",
+        "航班晚点了，我怕订的房被取消，能先问一下吗？",
+        "我夜里才到，前台有人吗？"
+      ],
+      "aliases_en": [
+        "Can I check in late at night?",
+        "Will my booking be held if I get there after midnight?",
+        "Late arrival okay?",
+        "My flight's delayed and I'm worried about losing my room. What should I do?",
+        "Will anyone be at the front desk when I get in tonight?"
+      ],
+      "answer_zh": "赛事演示须知｜一楼前台 24 小时有人值班。如果您预计深夜或次日凌晨到，请提前点「联系前台」，确认预订能否保留。",
+      "answer_en": "Sample guest policy. The front desk on 1F is staffed 24 hours a day. If you'll be arriving late at night or after midnight, tap “Contact the front desk” ahead of time to check whether they can hold your reservation.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "late"
+    },
+    {
+      "id": "stay_luggage_storage",
+      "title": ["行李寄存", "Bag storage"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "luggage"
+      },
+      "aliases_zh": [
+        "我来早了，能先把行李放这儿吗？",
+        "退房了，箱子还能寄存一会儿吗？",
+        "存包几点到几点？",
+        "我得赶去开会，能不能先帮我看看有没有地方放行李？",
+        "今天寄存的箱子最晚几点取？"
+      ],
+      "aliases_en": [
+        "I'm here early. Can I leave my bags somewhere?",
+        "Could I leave my suitcase here after check-out?",
+        "Bag storage hours?",
+        "I'm rushing to a meeting. Could you check if there's room for my bags?",
+        "What's the latest I can pick up my bag today?"
+      ],
+      "answer_zh": "赛事演示须知｜入住前或退房当天，可在 07:00–22:00 到一楼前台申请寄存。请先点「联系前台」确认有空位，并在当天 22:00 前取回。",
+      "answer_en": "Sample guest policy. You can ask to store your bags at the front desk on 1F from 7 am to 10 pm, either before check-in or on your departure day. Tap “Contact the front desk” first to check if there's space, and collect your bags before 10 pm the same day.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "luggage_storage"
+    },
+    {
+      "id": "extend",
+      "title": ["延迟退房", "Late check-out"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "extend"
+      },
+      "aliases_zh": [
+        "能晚点退房吗？",
+        "延迟退房要加钱吗？",
+        "晚退怎么申请？",
+        "我下午才走，能帮我问问房间能用到几点吗？",
+        "午休还没缓过来，能不能多留一会儿再退房？"
+      ],
+      "aliases_en": [
+        "Could I check out a little later?",
+        "Is there a fee for late check-out?",
+        "Late check-out, please?",
+        "My ride isn't coming until this afternoon. How late might I be able to stay in the room?",
+        "I'm still exhausted. Is there any chance I can keep the room a bit longer?"
+      ],
+      "answer_zh": "赛事演示须知｜如果您想晚一点走，请在中午 12:00 前点「联系前台」。能延到几点、是否收费，要看当天房态，由前台确认。",
+      "answer_en": "Sample guest policy. Need a little more time? Tap “Contact the front desk” before noon. The team can check if late check-out is available that day and confirm the latest time and any fee.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "extend"
+    },
+    {
+      "id": "breakfast_hours",
+      "title": ["早餐时间", "Breakfast hours"],
+      "category": "早餐",
+      "facts": {
+        "policy_ref": "breakfast_hours"
+      },
+      "aliases_zh": [
+        "早餐几点开？",
+        "早饭最晚能吃到几点？",
+        "早饭时间？",
+        "我一早就要出门，想知道来不来得及吃早饭。",
+        "睡过头了，早餐现在还赶得上吗？"
+      ],
+      "aliases_en": [
+        "What time does breakfast start?",
+        "What time does breakfast finish?",
+        "Breakfast hours?",
+        "I have an early start. When can I grab breakfast?",
+        "I overslept. How late is breakfast on?"
+      ],
+      "answer_zh": "赛事演示须知｜早餐每天 07:00–10:00 供应。进一楼大堂往左，到庭院餐厅用餐。",
+      "answer_en": "Sample guest policy. Breakfast is served daily from 7 am to 10 am. Turn left as you enter the lobby (1F) for the Courtyard Restaurant.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "dining",
+      "title": ["早餐地点", "Breakfast location"],
+      "category": "早餐",
+      "facts": {
+        "policy_ref": "breakfast_hours"
+      },
+      "aliases_zh": [
+        "早餐在哪儿吃？",
+        "庭院餐厅怎么走？",
+        "早饭在哪层？",
+        "我已经在大堂了，吃早饭往哪边走？",
+        "转了一圈没找到，早餐餐厅到底在哪儿？"
+      ],
+      "aliases_en": [
+        "Where is breakfast served?",
+        "How do I get to the Courtyard Restaurant?",
+        "Breakfast location?",
+        "I'm in the lobby. Which way do I go for breakfast?",
+        "I've been looking around and can't find it. Which floor is breakfast on?"
+      ],
+      "answer_zh": "赛事演示须知｜进一楼大堂左转就是庭院餐厅。每天 07:00–10:00 在那里供应早餐。",
+      "answer_en": "Sample guest policy. Turn left as you enter the lobby (1F) for the Courtyard Restaurant. Breakfast is served daily from 7 am to 10 am.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "included",
+      "title": ["房费含早吗", "Is breakfast included?"],
+      "category": "早餐",
+      "facts": {
+        "policy_ref": "included"
+      },
+      "aliases_zh": [
+        "我订的房含早餐吗？",
+        "房费包不包早饭？",
+        "含早吗？",
+        "订单上看不明白，去哪儿看有没有早餐？",
+        "现场会另外收早餐钱吗？我不确定订的是哪种房价。"
+      ],
+      "aliases_en": [
+        "Is breakfast included in my booking?",
+        "Does my room rate come with breakfast?",
+        "Breakfast included?",
+        "I can't tell from my confirmation. Where do I check if breakfast is included?",
+        "Will I be charged separately for breakfast? I'm not sure what rate I booked."
+      ],
+      "answer_zh": "赛事演示须知｜要看您预订的房价方案。请先看预订确认里的餐食说明，找不到的话，可以点「联系前台」请他们核实。",
+      "answer_en": "Sample guest policy. That depends on the rate you booked. Check the meal details in your booking confirmation. If you're unsure, tap “Contact the front desk” and ask the team to check.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "included"
+    },
+    {
+      "id": "takeaway",
+      "title": ["早餐打包", "Breakfast to go"],
+      "category": "早餐",
+      "facts": {
+        "policy_ref": "takeaway"
+      },
+      "aliases_zh": [
+        "明早的早餐能打包吗？",
+        "早饭可以外带不？",
+        "早餐打包怎么申请？",
+        "明天一早赶比赛，能帮我问问能不能带一份早餐走吗？",
+        "我没时间坐下吃，要是能打包，什么时候去哪儿拿？"
+      ],
+      "aliases_en": [
+        "Can I get breakfast to go tomorrow?",
+        "Could I take my breakfast with me?",
+        "Breakfast box to go?",
+        "I'm leaving early for an event. Could someone check if I can get a packed breakfast?",
+        "I'm short on time. If a takeaway breakfast is possible, when and where would I pick it up?"
+      ],
+      "answer_zh": "赛事演示须知｜早上赶时间的话，可以点「联系前台」申请早餐打包。能不能准备、几点取、去哪儿取，都等前台确认。",
+      "answer_en": "Sample guest policy. Heading out early? Tap “Contact the front desk” to ask for breakfast to go. The team can confirm whether it's possible and when and where to pick it up.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "takeaway"
+    },
+    {
+      "id": "wifi",
+      "title": ["无线网络", "Wi-Fi"],
+      "category": "设施与服务",
+      "facts": {
+        "policy_ref": "wifi"
+      },
+      "aliases_zh": [
+        "酒店 Wi-Fi 怎么连？",
+        "无线网叫什么名字？",
+        "WiFi 密码在哪？",
+        "我有个电话会议要开，怎么上网？",
+        "网连不上，有人能帮一下吗？"
+      ],
+      "aliases_en": [
+        "How do I connect to the hotel Wi-Fi?",
+        "What's the guest network called?",
+        "Wi-Fi password?",
+        "I've got a call starting soon. How do I get online?",
+        "The Wi-Fi won't connect. What should I do?"
+      ],
+      "answer_zh": "赛事演示须知｜请选 Bagong-Guest，密码在房卡套内页。连不上时，请联系前台帮您看看。",
+      "answer_en": "Sample guest policy. Select Bagong-Guest and enter the password printed inside your key card sleeve. If it won't connect, ask the front desk for help.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "lift",
+      "title": ["电梯位置", "Lift access"],
+      "category": "设施与服务",
+      "facts": {
+        "policy_ref": "lift"
+      },
+      "aliases_zh": [
+        "电梯在哪儿？",
+        "从前台怎么走到客梯？",
+        "客梯往哪边？",
+        "带着大箱子不想走楼梯，一楼在哪儿上电梯？",
+        "我在大堂找半天了，去哪儿坐电梯啊？"
+      ],
+      "aliases_en": [
+        "Where are the elevators?",
+        "How do I get to the guest lifts from the front desk?",
+        "Which way to the lift?",
+        "I've got a heavy suitcase. Where can I take the elevator from the lobby?",
+        "I've been looking around the lobby. Which way are the lifts?"
+      ],
+      "answer_zh": "赛事演示须知｜从一楼大堂前台向右走，客梯就在走廊尽头。",
+      "answer_en": "Sample guest policy. Turn right at the front desk in the lobby (1F). The guest elevators are at the end of the hall.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "laundry",
+      "title": ["洗衣", "Laundry"],
+      "category": "设施与服务",
+      "facts": {
+        "policy_ref": "laundry"
+      },
+      "aliases_zh": [
+        "哪儿能自己洗衣服？",
+        "洗衣房几点开到几点？",
+        "自助洗衣在哪层？",
+        "明早要穿这件衣服，今晚洗衣房开到几点？",
+        "衣服都湿了，自助洗衣房怎么走？"
+      ],
+      "aliases_en": [
+        "Where can I wash my clothes?",
+        "What are the laundry room hours?",
+        "Self-service laundry?",
+        "I need these clothes tomorrow. How late is the laundry room open?",
+        "My clothes are soaked. Where's the guest laundry?"
+      ],
+      "answer_zh": "赛事演示须知｜自助洗衣房在二楼电梯旁，每天 08:00–22:00 开放。",
+      "answer_en": "Sample guest policy. The self-service laundry is next to the elevators on 2F. It's open daily from 8 am to 10 pm.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "gym",
+      "title": ["健身", "Gym"],
+      "category": "设施与服务",
+      "facts": {
+        "policy_ref": "gym"
+      },
+      "aliases_zh": [
+        "健身房在哪儿？",
+        "健身房几点开？",
+        "健身房要刷卡吗？",
+        "想晚点运动，还能进去吗？",
+        "我明早想练一会儿，健身房怎么进？"
+      ],
+      "aliases_en": [
+        "Where's the gym?",
+        "When does the fitness room open?",
+        "Gym access with my key card?",
+        "I'd like to work out later. What time does the gym close?",
+        "I'm hoping to get a workout in tomorrow morning. How do I get into the gym?"
+      ],
+      "answer_zh": "赛事演示须知｜健身房在二楼走廊尽头，每天 07:00–21:00 开放。无需预约，刷房卡就能进。",
+      "answer_en": "Sample guest policy. The gym is at the end of the hall on 2F, open daily from 7 am to 9 pm. Use your key card to get in. No reservation is needed.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "facilities_extra_towels",
+      "title": ["加送毛巾", "Extra towels"],
+      "category": "设施与服务",
+      "facts": {
+        "policy_ref": "towels"
+      },
+      "aliases_zh": [
+        "可以再给我几条毛巾吗？",
+        "房间里的毛巾不够，能加一点吗？",
+        "加毛巾找谁？",
+        "孩子刚洗完澡，能帮我问问能不能把浴巾送上来吗？",
+        "要是不能送，额外的毛巾我去哪儿拿？"
+      ],
+      "aliases_en": [
+        "Could I get a few extra towels, please?",
+        "We're a bit short on towels. Could we have some more?",
+        "Extra bath towels, please?",
+        "My child's just had a bath. Could you check if someone can bring up another towel?",
+        "Where can I pick up more towels if they can't be brought to the room?"
+      ],
+      "answer_zh": "赛事演示须知｜请点「联系前台」申请加毛巾。前台会确认能不能送到房间，或告诉您去哪里取。",
+      "answer_en": "Sample guest policy. Tap “Contact the front desk” to ask for extra towels. The team can let you know whether they can bring them to your room or where you can pick them up.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "extra_towels"
+    },
+    {
+      "id": "repair",
+      "title": ["客房问题", "Room assistance"],
+      "category": "设施与服务",
+      "facts": {
+        "policy_ref": "repair"
+      },
+      "aliases_zh": [
+        "房间空调坏了，找谁修？",
+        "淋浴怎么一直没热水？能帮我看看吗？",
+        "客房报修。",
+        "房里太吵，我都睡不着了，能找人处理吗？",
+        "房间有东西坏了，想请前台帮忙。"
+      ],
+      "aliases_en": [
+        "The air conditioning isn't working. Can someone take a look?",
+        "There's no hot water in the shower. Who can help?",
+        "Room repair, please.",
+        "It's so noisy I can't sleep. Can someone help?",
+        "Something in my room is broken. How do I get help?"
+      ],
+      "answer_zh": "赛事演示须知｜很抱歉给您添麻烦了。请点「联系前台」申请协助，工作人员会先跟您核实情况，再确认维修或其他安排。",
+      "answer_en": "Sample guest policy. I'm sorry for the trouble. Tap “Contact the front desk” for help. The team will check what's happening in your room and let you know if they can arrange a repair or another option.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "repair"
+    },
+    {
+      "id": "nearby_lihuangpi_road",
+      "title": ["黎黄陂路", "Lihuangpi Road"],
+      "category": "周边",
+      "facts": {
+        "street": {
+          "zh": "黎黄陂路",
+          "en": "Lihuangpi Road"
+        },
+        "building_at_street_junction": true,
+        "map_search_zh": "黎黄陂路历史文化街区"
+      },
+      "aliases_zh": [
+        "黎黄陂路就在巴公房子旁边吗？",
+        "地图搜什么能找到黎黄陂路老街？",
+        "黎黄陂路怎么走？",
+        "我就想在门口走走，黎黄陂路可以从这儿逛吗？",
+        "想看看这条老街，从哪里开始逛比较方便？"
+      ],
+      "aliases_en": [
+        "Is Lihuangpi Road right by Bagong House?",
+        "What should I search for to find the Lihuangpi Road historic district?",
+        "Which way to Lihuangpi Road?",
+        "I only want a quick stroll. Can I start on Lihuangpi Road from here?",
+        "I'd love to see this old street. Where's a good place to start?"
+      ],
+      "answer_zh": "您可以从巴公房子旁的黎黄陂路开始走。打开地图搜「黎黄陂路历史文化街区」，选步行导航就好。",
+      "answer_en": "Start on Lihuangpi Road (黎黄陂路), right by Bagong House. Search for “黎黄陂路历史文化街区” in your map app and choose walking directions.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "WUHAN-BAGONG-2022",
+          "publisher": "长江日报（武汉市人民政府门户网站刊载）",
+          "title": "巴公房子复活记",
+          "date": "2022-05-25",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+          "supports": [
+            "street",
+            "building_at_street_junction"
+          ],
+          "summary_zh": "报道在历史背景一节列出黎黄陂路与巴公房子的地理位置关系。",
+          "summary_en": "The history section identifies Lihuangpi Road as one of the streets that meet at Bagong House.",
+          "status": "已核验"
+        },
+        {
+          "id": "MCT-LIHUANGPI-2023",
+          "publisher": "文化和旅游部",
+          "title": "文化和旅游部关于确定第二批国家级旅游休闲街区的公告",
+          "date": "2023-03-01",
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202303/t20230301_939439.html",
+          "supports": [
+            "map_search_zh"
+          ],
+          "summary_zh": "公告列出武汉江岸区黎黄陂路历史文化街区的名称。",
+          "summary_en": "The notice gives the Chinese name of the historic district in Wuhan's Jiang'an District.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "xian",
+      "title": ["咸安坊", "Xian’an Fang"],
+      "category": "周边",
+      "facts": {
+        "site": {
+          "zh": "咸安坊",
+          "en": "Xian’an Fang"
+        },
+        "features": [
+          "shikumen_houses",
+          "red_brick_lanes",
+          "shops",
+          "exhibition_spaces"
+        ]
+      },
+      "aliases_zh": [
+        "咸安坊有什么好逛的？",
+        "想看老汉口的石库门，咸安坊值得去吗？",
+        "咸安坊地图搜什么？",
+        "听说那边有红砖小巷，是咸安坊吗？",
+        "咸安坊除了老房子，还能逛点什么？"
+      ],
+      "aliases_en": [
+        "What's there to see at Xian'an Fang?",
+        "Is Xian'an Fang a good spot for old Hankou architecture?",
+        "Xian'an Fang on the map?",
+        "I've heard about the red-brick lanes. Are those in Xian'an Fang?",
+        "Is there anything to do at Xian'an Fang besides looking at the old houses?"
+      ],
+      "answer_zh": "想看老汉口的石库门，可以在地图里搜「咸安坊」。沿着红砖小巷走，还能逛逛小店和展厅。",
+      "answer_en": "Search for 咸安坊 (Xian’an Fang) in your map app to see Hankou's old houses with stone gateways. You can browse little shops and exhibition spaces along the red-brick lanes.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "S3",
+          "publisher": "武汉商务（武汉市商务局网站刊载）",
+          "title": "国庆带娃去哪儿？这三条路线，总有一条让你心动",
+          "date": "2026-10-08",
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857175.shtml",
+          "supports": [
+            "site",
+            "features"
+          ],
+          "summary_zh": "武汉商务的 C 路线介绍了咸安坊的石库门、红砖巷、小店和展厅。",
+          "summary_en": "Route C describes Xian’an Fang's stone-gate houses, red-brick lanes, shops, and exhibition spaces.",
+          "status": "已核验"
+        },
+        {
+          "id": "WUHAN-CITYWALK-2025",
+          "publisher": "极目新闻（武汉市城市管理执法委员会网站刊载）",
+          "title": "武汉城管文旅联合推荐10处特色“打卡地”",
+          "date": "2025-09-12",
+          "url": "https://cgw.wuhan.gov.cn/cgdt/cgw_cgxw/202509/t20250912_2646932.shtml",
+          "supports": [
+            "site",
+            "features"
+          ],
+          "summary_zh": "城管和文旅联合推介介绍了咸安坊的巷道、石库门和街区商业。",
+          "summary_en": "The city recommendation describes the lanes, stone gateways, and businesses at Xian’an Fang.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "river",
+      "title": ["汉口江滩", "Hankou riverfront"],
+      "category": "周边",
+      "facts": {
+        "site": {
+          "zh": "汉口江滩",
+          "en": "Hankou Riverfront"
+        },
+        "suggestion": "riverside_walk",
+        "choose_open_entrance_on_live_map": true,
+        "evening_events_check_same_day_notices": true
+      },
+      "aliases_zh": [
+        "想去汉口江滩走走，怎么导航？",
+        "附近哪里能到江边散步？",
+        "汉口江滩从哪个入口进？",
+        "今晚想去江边，去哪儿查有没有活动？",
+        "我有点累，就想吹吹江风，地图上该搜哪儿？"
+      ],
+      "aliases_en": [
+        "How do I get to the Hankou Riverfront for a walk?",
+        "Where can I go for a stroll by the river?",
+        "Which entrance should I use for the Hankou Riverfront?",
+        "I'm thinking of going tonight. Where can I check what's on?",
+        "I could use some fresh air by the Yangtze. What should I search for?"
+      ],
+      "answer_zh": "想去江边走走，可以在地图里搜「汉口江滩」，从您现在的位置选一个开放入口。打算晚上去的话，可以先看当天的活动公告。",
+      "answer_en": "For a walk by the river, search for 汉口江滩 (Hankou Riverfront) in your map app and choose an open entrance near you. If you're going this evening, check today's notices for events.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "S3",
+          "publisher": "武汉商务（武汉市商务局网站刊载）",
+          "title": "国庆带娃去哪儿？这三条路线，总有一条让你心动",
+          "date": "2026-10-08",
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857175.shtml",
+          "supports": [
+            "site",
+            "suggestion"
+          ],
+          "summary_zh": "C 路线将汉口江滩列为看江、散步的去处。",
+          "summary_en": "Route C includes the Hankou Riverfront as a place to spend time by the river.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "walk",
+      "title": ["附近走走", "A short walk"],
+      "category": "周边",
+      "facts": {
+        "start_at": {
+          "zh": "黎黄陂路",
+          "en": "Lihuangpi Road"
+        },
+        "optional_stops": [
+          {
+            "zh": "咸安坊",
+            "en": "Xian’an Fang"
+          },
+          {
+            "zh": "江汉路",
+            "en": "Jianghan Road"
+          }
+        ],
+        "features_at_xianan_fang": "shikumen_houses"
+      },
+      "aliases_zh": [
+        "巴公房子附近有什么短一点的散步路线？",
+        "就空出一小会儿，周边怎么逛？",
+        "老汉口短途怎么走？",
+        "想看看老建筑，但不想走太远，有什么路线？",
+        "朋友来了，能推荐一条从这里出发的步行路线吗？"
+      ],
+      "aliases_en": [
+        "Can you suggest a short walk from Bagong House?",
+        "I've only got a little time. Where can I walk around here?",
+        "Quick Old Hankou walk?",
+        "I'd like to see some old buildings without going too far. Where should I start?",
+        "A friend's visiting. What walking route would you suggest from here?"
+      ],
+      "answer_zh": "时间不多，就从巴公房子旁的黎黄陂路开始。想再走一段的话，可以接着去咸安坊看石库门，最后逛到江汉路。",
+      "answer_en": "If you're short on time, start on Lihuangpi Road (黎黄陂路), beside Bagong House. For a longer walk, explore the historic stone-gate lanes of Xian’an Fang (咸安坊) and finish on Jianghan Road (江汉路).",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "WUHAN-BAGONG-2022",
+          "publisher": "长江日报（武汉市人民政府门户网站刊载）",
+          "title": "巴公房子复活记",
+          "date": "2022-05-25",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+          "supports": [
+            "start_at"
+          ],
+          "summary_zh": "报道列出黎黄陂路与巴公房子所在的交会处。",
+          "summary_en": "The article places Bagong House at the junction that includes Lihuangpi Road.",
+          "status": "已核验"
+        },
+        {
+          "id": "S3",
+          "publisher": "武汉商务（武汉市商务局网站刊载）",
+          "title": "国庆带娃去哪儿？这三条路线，总有一条让你心动",
+          "date": "2026-10-08",
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857175.shtml",
+          "supports": [
+            "optional_stops",
+            "features_at_xianan_fang"
+          ],
+          "summary_zh": "C 路线将黎黄陂路、咸安坊与江汉路串联，并介绍咸安坊的石库门。",
+          "summary_en": "Route C connects these streets on foot and describes Xian’an Fang's stone-gate houses.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "taxi",
+      "title": ["给司机看", "Show the driver"],
+      "category": "交通",
+      "facts": {
+        "destination": {
+          "zh": "武汉市江岸区巴公房子",
+          "en": "Bagong House, Jiang’an District, Wuhan"
+        },
+        "suggested_side": {
+          "zh": "黎黄陂路",
+          "en": "Lihuangpi Road"
+        },
+        "driver_text_zh": "您好，请送我到武汉市江岸区的巴公房子，靠黎黄陂路一侧。谢谢！",
+        "confirm_dropoff_on_live_map": true
+      },
+      "aliases_zh": [
+        "打车到巴公房子怎么跟司机说？",
+        "能给我一段直接给师傅看的地址吗？",
+        "叫车定位写什么？",
+        "司机说找不到这里，能告诉他靠哪条路吗？",
+        "朋友要打车过来，我给他发哪个地点？"
+      ],
+      "aliases_en": [
+        "What should I tell the driver to get to Bagong House?",
+        "Can you give me something in Chinese to show my cab driver?",
+        "Bagong House taxi address?",
+        "My driver's having trouble finding it. Which side should I ask for?",
+        "A friend is coming by taxi. What destination should I send them?"
+      ],
+      "answer_zh": "可以给司机看这句「您好，请送我到武汉市江岸区的巴公房子，靠黎黄陂路一侧。谢谢！」请用实时地图确认可以下车的位置。",
+      "answer_en": "Show your driver this message. “您好，请送我到武汉市江岸区的巴公房子，靠黎黄陂路一侧。谢谢！” It asks for Bagong House on the Lihuangpi Road side. Check a live map for a suitable drop-off point.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "WUHAN-BAGONG-2022",
+          "publisher": "长江日报（武汉市人民政府门户网站刊载）",
+          "title": "巴公房子复活记",
+          "date": "2022-05-25",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+          "supports": [
+            "destination",
+            "suggested_side"
+          ],
+          "summary_zh": "历史背景一节确认江岸区巴公房子与黎黄陂路的地理关系。",
+          "summary_en": "The article identifies Bagong House in Jiang’an District at a junction that includes Lihuangpi Road.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "transport_metro",
+      "title": ["地铁站", "Metro connections"],
+      "category": "交通",
+      "facts": {
+        "station": {
+          "zh": "江汉路站",
+          "en": "Jianghan Road Station"
+        },
+        "lines": [
+          2,
+          6
+        ],
+        "ask_for_destination_station": true,
+        "live_map_checks": [
+          "route",
+          "station_entrances",
+          "fare"
+        ]
+      },
+      "aliases_zh": [
+        "从这儿坐地铁，可以去哪个站？",
+        "附近有哪几号地铁线可以坐？",
+        "江汉路站几号线？",
+        "我怕走错站，从酒店出发该去哪儿坐地铁？",
+        "我想坐地铁去下一站，路线和票价怎么查？"
+      ],
+      "aliases_en": [
+        "Which metro station can I use from here?",
+        "What metro lines can I catch nearby?",
+        "Jianghan Road Station lines?",
+        "I'm worried I'll go to the wrong station. Where can I catch the metro?",
+        "How do I check the route and fare for my metro trip?"
+      ],
+      "answer_zh": "江汉路站可以坐 2 号线和 6 号线。您要去哪一站？出发前用实时地图查路线、可用出入口和票价。",
+      "answer_en": "You can catch Lines 2 and 6 at Jianghan Road Station (江汉路站). Which station are you heading to? Check a live map for your route, open entrances, and fare before you leave.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "S3",
+          "publisher": "武汉商务（武汉市商务局网站刊载）",
+          "title": "国庆带娃去哪儿？这三条路线，总有一条让你心动",
+          "date": "2026-10-08",
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857175.shtml",
+          "supports": [
+            "station",
+            "lines"
+          ],
+          "summary_zh": "武汉商务 C 路线列出江汉路站可乘坐地铁 2 号线、6 号线。",
+          "summary_en": "Route C identifies Jianghan Road Station as a stop on Lines 2 and 6.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "rail",
+      "title": ["去火车站", "Train stations"],
+      "category": "交通",
+      "facts": {
+        "ask_for_ticket_departure_station": true,
+        "example_stations": [
+          {
+            "zh": "武汉站",
+            "en": "Wuhan Railway Station"
+          },
+          {
+            "zh": "汉口站",
+            "en": "Hankou Railway Station"
+          },
+          {
+            "zh": "武昌站",
+            "en": "Wuchang Railway Station"
+          }
+        ],
+        "heavy_luggage_option": "taxi",
+        "metro_transfers_use_live_map": true
+      },
+      "aliases_zh": [
+        "从酒店去火车站怎么走？",
+        "我得赶高铁，先去哪一个站？",
+        "去汉口站怎么坐车？",
+        "行李太多了，去武汉站怎么方便一点？",
+        "票上写的是武昌站，我怎么查过去的地铁换乘？"
+      ],
+      "aliases_en": [
+        "How do I get to the railway station from here?",
+        "I'm rushing for my train. How do I make sure I go to the right station?",
+        "How do I get to Hankou Railway Station?",
+        "What's the easiest way to get to Wuhan Railway Station with heavy bags?",
+        "My ticket says Wuchang. How do I find the metro connections?"
+      ],
+      "answer_zh": "请先看车票上的出发站，例如武汉站、汉口站或武昌站。行李多可以打车，把票上的站名给司机看。坐地铁的话，按该站在实时地图上查换乘。",
+      "answer_en": "Check the departure station on your ticket first. It may say Wuhan (武汉站), Hankou (汉口站), or Wuchang (武昌站), for example. With heavy bags, a taxi may be easier. Show the driver the station name, or check a live map for metro connections to that station.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "WUHAN-RAIL-2022",
+          "publisher": "长江日报（武汉市人民政府门户网站刊载）",
+          "title": "武汉三大火车站共规划有14条轨道交通线路衔接",
+          "date": "2022-03-23",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202203/t20220323_1944411.shtml",
+          "supports": [
+            "example_stations"
+          ],
+          "summary_zh": "市政府门户的发布会报道列出武汉站、汉口站和武昌站三个不同的铁路枢纽。",
+          "summary_en": "Coverage of the city briefing identifies Wuhan, Hankou, and Wuchang as separate railway stations.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "airport",
+      "title": ["去机场", "Airport"],
+      "category": "交通",
+      "facts": {
+        "airport": {
+          "zh": "武汉天河国际机场",
+          "en": "Wuhan Tianhe International Airport"
+        },
+        "confirm_departure_terminal": true,
+        "taxi_for": [
+          "early_flight",
+          "heavy_luggage"
+        ],
+        "live_checks": [
+          "road_traffic",
+          "metro_transfers",
+          "first_and_last_trains"
+        ]
+      },
+      "aliases_zh": [
+        "去天河机场怎么走？",
+        "从这儿到机场怎么坐车？",
+        "赶早班飞机，打车还是坐地铁？",
+        "去机场先看哪个航站楼？",
+        "我行李特别多，去天河机场怎么方便些？"
+      ],
+      "aliases_en": [
+        "How do I get to Wuhan Tianhe International Airport?",
+        "What's the best way to get to the airport from here?",
+        "Early flight. Taxi or metro?",
+        "How do I make sure I go to the right terminal?",
+        "I've got a lot of luggage. What's the easiest way to get to the airport?"
+      ],
+      "answer_zh": "去武汉天河国际机场，请先核对出发航站楼。赶早班机或行李多，可以考虑打车，出发前查实时路况。坐地铁的话，请提前查换乘和首末班时间。",
+      "answer_en": "Check your departure terminal for Wuhan Tianhe International Airport (武汉天河国际机场). A taxi may be easier if you’re catching an early flight or carrying heavy bags. Check live traffic before you leave. If you're taking the metro, check transfers and the first and last train times ahead of time.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "WUHAN-TIANHE-2024",
+          "publisher": "长江日报（武汉市人民政府门户网站刊载）",
+          "title": "武汉天河机场T2航站楼上新 出行攻略请收好",
+          "date": "2024-04-16",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202404/t20240416_2389079.shtml",
+          "supports": [
+            "airport",
+            "confirm_departure_terminal"
+          ],
+          "summary_zh": "报道的机场出行指南列出武汉天河国际机场及不同航站楼的抵达方式。",
+          "summary_en": "The guide names the airport and gives directions for different terminals.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "year",
+      "title": ["建筑年代", "When was it built?"],
+      "category": "历史",
+      "facts": {
+        "construction_started_year": 1901,
+        "completion_year": 1910,
+        "commissioned_by": "Banov brothers",
+        "patrons_trade": "Russian tea merchants"
+      },
+      "aliases_zh": [
+        "巴公房子是哪年建的？",
+        "这栋楼什么时候动工、什么时候建好？",
+        "建造年代？",
+        "这楼看着有年头了，到底哪年完工的？",
+        "它是十九世纪还是二十世纪初盖的？"
+      ],
+      "aliases_en": [
+        "When was Bagong House built?",
+        "When did construction begin and when was it finished?",
+        "What year was it built?",
+        "It looks really old. When was it completed?",
+        "Is it from the nineteenth or the early twentieth century?"
+      ],
+      "answer_zh": "巴公房子于 1901 年动工，1910 年建成，由俄国茶商巴诺夫兄弟出资兴建。想看这两个年份的出处，可以打开下方《巴公房子复活记》。",
+      "answer_en": "Work on Bagong House began in 1901 and finished in 1910. The Banov brothers, two Russian tea merchants, had it built. Open the restoration article below for more on its history.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "WUHAN-BAGONG-2022",
+          "publisher": "长江日报（武汉市人民政府门户网站刊载）",
+          "title": "巴公房子复活记",
+          "date": "2022-05-25",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+          "supports": [
+            "construction_started_year",
+            "completion_year",
+            "commissioned_by",
+            "patrons_trade"
+          ],
+          "summary_zh": "历史背景一节同时列出始建和建成年份，并介绍出资兴建的巴诺夫兄弟。",
+          "summary_en": "The history section gives both construction dates and identifies the Banov brothers as Russian tea merchants behind the project.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "owner",
+      "title": ["谁建了这栋楼", "The brothers behind it"],
+      "category": "历史",
+      "facts": {
+        "commissioned_by": "Banov brothers",
+        "patrons_trade": "Russian tea merchants",
+        "patrons_local_nickname": "巴公",
+        "completion_year": 1910
+      },
+      "aliases_zh": [
+        "巴公房子是谁出钱建的？",
+        "为什么这地方叫巴公房子？",
+        "巴公是谁？",
+        "这座楼跟俄国商人有什么关系？",
+        "听说是两兄弟盖的，他们是谁？"
+      ],
+      "aliases_en": [
+        "Who paid to build Bagong House?",
+        "Where did the name Bagong House come from?",
+        "Who was Bagong?",
+        "What do Russian merchants have to do with this building?",
+        "I heard two brothers were behind it. Who were they?"
+      ],
+      "answer_zh": "出资兴建的是俄国茶商巴诺夫兄弟，当地人俗称他们为「巴公」，房子也因此得名。大楼在 1910 年建成，下方《长江日报》有详细介绍。",
+      "answer_en": "The Banov brothers, two Russian tea merchants, paid to have it built. Locals called them “Bagong,” which is how the house got its name. It was completed in 1910. The Changjiang Daily article below tells their story.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "S1-original",
+          "publisher": "长江日报",
+          "title": "百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制",
+          "date": "2024-12-06",
+          "url": "https://cjrb.cjn.cn/html/2024-12/06/content_151731_1597489.htm",
+          "supports": [
+            "commissioned_by",
+            "patrons_trade",
+            "patrons_local_nickname",
+            "completion_year"
+          ],
+          "summary_zh": "报道将 1910 年建成的房子与俄国茶商巴诺夫兄弟及其俗称「巴公」对应起来。",
+          "summary_en": "Changjiang Daily identifies the Russian tea merchants behind the building, their nickname, and the 1910 completion date.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "history_original_use",
+      "title": ["最初的用途", "Original use"],
+      "category": "历史",
+      "facts": {
+        "completion_year": 1910,
+        "original_residents": ["银行职员", "洋行从业者"],
+        "original_use": {
+          "zh": "高档公寓",
+          "en": "upscale apartment building"
+        }
+      },
+      "aliases_zh": [
+        "巴公房子原来是做什么用的？",
+        "这栋楼最早就是酒店吗？",
+        "原先用途？",
+        "这地方看起来像老公寓，以前真有人住在这儿吗？",
+        "改成酒店之前，这栋建筑起初是干什么的？"
+      ],
+      "aliases_en": [
+        "What was Bagong House originally used for?",
+        "Was this always a hotel?",
+        "Originally apartments?",
+        "It looks like an old apartment building. Did people live here when it first opened?",
+        "What was this building first used for, before it became a hotel?"
+      ],
+      "answer_zh": "巴公房子在 1910 年建成，最初是一座高档公寓。早年的住客中有银行职员和在洋行工作的人。修缮后的酒店于 2024 年 12 月 5 日开业。",
+      "answer_en": "Bagong House was built in 1910 as an upscale apartment building. Its early residents included bank staff and people who worked for foreign trading companies. It opened as a hotel on December 5, 2024, after restoration.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "S1-original",
+          "publisher": "长江日报",
+          "title": "百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制",
+          "date": "2024-12-06",
+          "url": "https://cjrb.cjn.cn/html/2024-12/06/content_151731_1597489.htm",
+          "supports": [
+            "completion_year",
+            "original_use"
+          ],
+          "summary_zh": "报道记载巴公房子于 1910 年建成，早期为高档公寓。",
+          "summary_en": "The article gives the 1910 completion date and describes the building's original use as upscale apartments.",
+          "status": "已核验"
+        },
+        {
+          "id": "WUHAN-BAGONG-2026",
+          "publisher": "武汉市人民政府门户网站",
+          "title": "《中国日报》跨版聚焦！江岸被世界看见",
+          "date": "2026-07-06",
+          "url": "https://www.wuhan.gov.cn/sy/kwh/202607/t20260706_2817301.shtml",
+          "supports": ["original_residents"],
+          "summary_zh": "报道介绍了公寓早年的住客及修缮过程。",
+          "summary_en": "A city report describes who lived in the apartments and how they were restored.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "brick",
+      "title": ["红砖拱廊", "Brick and arches"],
+      "category": "历史",
+      "facts": {
+        "exterior_features": [
+          "red_brick",
+          "arches",
+          "columns"
+        ],
+        "structure": "brick_and_timber",
+        "restored_brickwork_retains_shade_variation_and_aging_marks": true
+      },
+      "aliases_zh": [
+        "这栋楼的红砖和拱门有什么讲究？",
+        "外墙的砖怎么深一块浅一块？",
+        "红砖拱廊看什么？",
+        "这是砖木结构吗？",
+        "我在楼外拍照，有哪些建筑细节值得看看？"
+      ],
+      "aliases_en": [
+        "What stands out about the red bricks and arches here?",
+        "Why are the bricks different shades?",
+        "Red brick and arches? What's the story?",
+        "Is the building made of brick and timber?",
+        "I'm taking photos outside. Which architectural details should I look for?"
+      ],
+      "answer_zh": "巴公房子是古典复兴式建筑，砖木结构，整栋楼呈三角形。沿外墙走一段，您能看到拱券和立柱。修缮时保留了老红砖深浅不一的色泽。",
+      "answer_en": "Bagong House is a triangular building in the Classical Revival style, built of brick and timber. Look for the arches and columns as you walk around it. The restoration preserved the different shades of the old red bricks.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "WUHAN-BAGONG-2022",
+          "publisher": "长江日报（武汉市人民政府门户网站刊载）",
+          "title": "巴公房子复活记",
+          "date": "2022-05-25",
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+          "supports": [
+            "exterior_features",
+            "structure",
+            "restored_brickwork_retains_shade_variation_and_aging_marks"
+          ],
+          "summary_zh": "报道介绍红砖、连拱和立柱，并记述修复后的砖墙保留了旧砖痕迹和色泽差异。",
+          "summary_en": "The article describes the brick-and-timber building and notes that the restored wall still shows old marks and color variation.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "tea",
+      "title": ["万里茶道", "The Tea Road"],
+      "category": "历史",
+      "facts": {
+        "patrons_trade": "Russian tea merchants",
+        "hankou_role": "major_tea_trading_center",
+        "courtyard_exhibition": "Tea Road"
+      },
+      "aliases_zh": [
+        "巴公房子跟万里茶道有什么关系？",
+        "当年汉口为什么和茶叶贸易有关？",
+        "万里茶道展讲什么？",
+        "这楼是茶商建的，那以前汉口是做茶叶生意的吗？",
+        "楼里那个茶道展和这栋楼有什么联系？"
+      ],
+      "aliases_en": [
+        "How is Bagong House connected to the Tea Road?",
+        "Why was Hankou important to the tea trade?",
+        "What's the Tea Road exhibit about?",
+        "Were the people who built this place in the tea business?",
+        "I saw something about a tea exhibition. How does it tie in with the house?"
+      ],
+      "answer_zh": "建这栋楼的是俄国茶商，汉口当年也是重要的茶叶贸易中心。楼里有一处天井改作万里茶道展览，讲的正是这段历史。想进一步了解，可以打开下方的《中国日报》原文。",
+      "answer_en": "Bagong House was built by Russian tea merchants, and Hankou was once a major center for the tea trade. One of the building's courtyards was adapted for an exhibition about the Tea Road. Open the China Daily article below to learn more.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "CHINA-DAILY-TEA-2026",
+          "publisher": "China Daily",
+          "title": "Restoring urban memory",
+          "date": "2026-07-02",
+          "url": "https://global.chinadaily.com.cn/a/202606/30/WS6a43a016a310986e2b462bcc.html",
+          "supports": [
+            "patrons_trade",
+            "hankou_role",
+            "courtyard_exhibition"
+          ],
+          "summary_zh": "原文访问修缮负责人，记述俄国茶商、汉口茶叶贸易和楼内展览。页面标注日期为 2026 年 7 月 2 日。",
+          "summary_en": "The original article covers the Russian tea merchants, Hankou's tea trade, and the exhibition in the restored complex.",
+          "status": "已核验"
+        },
+        {
+          "id": "S2",
+          "publisher": "大江金岸官微（武汉市人民政府门户网站刊载）",
+          "title": "《中国日报》跨版聚焦！江岸被世界看见",
+          "date": "2026-07-06",
+          "url": "https://www.wuhan.gov.cn/sy/kwh/202607/t20260706_2817301.shtml",
+          "supports": [
+            "patrons_trade",
+            "hankou_role",
+            "courtyard_exhibition"
+          ],
+          "summary_zh": "武汉市政府门户刊载的中文报道明确说明一处天井用于万里茶道展览。",
+          "summary_en": "The Chinese report specifies that one courtyard was adapted for the Tea Road exhibition.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "hotel",
+      "title": ["从公寓到酒店", "Becoming a hotel"],
+      "category": "历史",
+      "facts": {
+        "former_use": "apartments",
+        "restoration_preserved": [
+          "red_brick_exterior",
+          "basic_original_layout"
+        ],
+        "opened_as_hotel_on": "2024-12-05"
+      },
+      "aliases_zh": [
+        "巴公房子什么时候变成酒店的？",
+        "酒店哪天开的业？",
+        "修缮后保留了什么？",
+        "改成酒店以后，外墙和楼里面还是原来的样子吗？",
+        "真是从旧公寓改过来的？酒店什么时候开始营业？"
+      ],
+      "aliases_en": [
+        "When did Bagong House become a hotel?",
+        "What date did the hotel open?",
+        "What did they keep during the restoration?",
+        "How much of the old apartment building can you still see?",
+        "Was this really converted from apartments? When did it open as a hotel?"
+      ],
+      "answer_zh": "旧公寓修缮时保留了红砖外墙和老房子的基本格局。酒店于 2024 年 12 月 5 日开业。想看看当时修了哪些地方，可以打开下方《长江日报》的开业报道。",
+      "answer_en": "The restoration kept the red-brick exterior and the building's basic layout. The former apartments opened as a hotel on December 5, 2024. Open the Changjiang Daily report below for a closer look at the restoration.",
+      "basis": "public_source",
+      "sources": [
+        {
+          "id": "S1-original",
+          "publisher": "长江日报",
+          "title": "百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制",
+          "date": "2024-12-06",
+          "url": "https://cjrb.cjn.cn/html/2024-12/06/content_151731_1597489.htm",
+          "supports": [
+            "former_use",
+            "restoration_preserved",
+            "opened_as_hotel_on"
+          ],
+          "summary_zh": "开业次日的报道确认酒店于 12 月 5 日开业，并说明修缮后保留的红砖外墙和基本格局。",
+          "summary_en": "Published the following day, the report confirms the December 5 opening and describes the preserved facade and basic layout.",
+          "status": "已核验"
+        }
+      ],
+      "handoff_topic": null
+    },
+    {
+      "id": "documents",
+      "title": ["证件出示", "Travel documents"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "documents"
+      },
+      "aliases_zh": [
+        "护照在哪儿出示？",
+        "办入住要把证件照片发到这里吗？",
+        "证件去哪儿给前台看？",
+        "我不想在网上发身份证，能到柜台当面给你们看吗？",
+        "这里需要填护照号码吗？"
+      ],
+      "aliases_en": [
+        "Where do I show my passport?",
+        "Do I need to upload a photo of my ID here?",
+        "Where do I show ID?",
+        "I'd rather keep my passport details private. Can I show it at the desk?",
+        "Should I type my passport number into this chat?"
+      ],
+      "answer_zh": "赛事演示须知｜请到一楼大堂前台当面出示证件。请勿在聊天里填写证件号码或上传证件照片。",
+      "answer_en": "Sample guest policy. Please show your ID in person at the front desk in the lobby (1F). Keep document numbers and photos out of this chat.",
+      "basis": "sample_guest_policy",
+      "sources": [],
+      "handoff_topic": null
+    },
+    {
+      "id": "rooms",
+      "title": ["房间空余", "Room availability"],
+      "category": "入住与离店",
+      "facts": {
+        "policy_ref": "rooms"
+      },
+      "aliases_zh": [
+        "今晚还有空房吗？",
+        "现在有房没？",
+        "实时房态能查吗？",
+        "临时要住一晚，有没有空房能帮我查一下？",
+        "我急着找个地方住，还有双床房吗？"
+      ],
+      "aliases_en": [
+        "Do you have any rooms left for tonight?",
+        "Any vacancies right now?",
+        "Room availability?",
+        "I need somewhere to stay at short notice. Could someone check if you have a room?",
+        "I'm in a hurry. Are any twin rooms still available?"
+      ],
+      "answer_zh": "赛事演示须知｜请点「联系前台」，让工作人员查一下现在有没有空房。",
+      "answer_en": "Sample guest policy. Tap “Contact the front desk” and ask the team to check which rooms are available.",
+      "basis": "front_desk_confirmation",
+      "sources": [],
+      "handoff_topic": "rooms"
+    }
+  ]
+}

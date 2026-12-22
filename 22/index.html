@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>江岸老街 · 文创图案设计助手</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主工作区</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <div class="brand-name">江岸老街</div>
+          <div class="brand-subtitle">原创矢量文创设计助手</div>
+        </div>
+      </div>
+      <div class="header-status" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        本地编辑 · 3 套图案 · 9 份 PDF
+      </div>
+      <div class="header-actions">
+        <button class="button button-quiet" type="button" data-action="download-source">下载当前源稿</button>
+        <button class="button button-dark" type="button" data-action="download-ledger">下载登记表</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="workspace-shell">
+    <section class="intro">
+      <div>
+        <p class="kicker">T06 · 22</p>
+        <h1>把街巷的节奏，做成可带走的图案。</h1>
+        <p class="intro-copy">用自有原创几何矢量记录江岸的水纹、码头节拍与纸灯光影。图案保持抽象，不描摹或虚构历史建筑细节。</p>
+      </div>
+      <div class="intro-note">
+        <span class="note-label">交付状态</span>
+        <strong>可编辑 · 可套版 · 可印刷</strong>
+        <span>3mm 出血已包含在 9 份 PDF</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <aside class="control-panel" aria-label="图案和主题设置">
+        <section class="panel-section pattern-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">图案库</p>
+              <h2>选择一套基底</h2>
+            </div>
+            <span class="count-label">03</span>
+          </div>
+          <div id="pattern-list" class="pattern-list"></div>
+        </section>
+
+        <section class="panel-section editor-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">主题编辑</p>
+              <h2>改字，换色，马上看</h2>
+            </div>
+          </div>
+          <div class="form-stack">
+            <label class="field">
+              <span>主标题</span>
+              <input id="title-input" maxlength="24" value="江岸老街">
+            </label>
+            <label class="field">
+              <span>副标题</span>
+              <input id="subtitle-input" maxlength="32" value="沿江而生 · 把记忆带回家">
+            </label>
+            <label class="field">
+              <span>印刷底色</span>
+              <span class="color-input-row">
+                <input id="bg-input" type="color" value="#F5ECDD" aria-label="印刷底色">
+                <code id="bg-value">#F5ECDD</code>
+              </span>
+            </label>
+          </div>
+          <div class="editor-note">
+            <span class="editor-note-icon" aria-hidden="true">✦</span>
+            <span>所有纹样由本项目内置 SVG 几何元素构成，修改内容只保存在当前浏览器。</span>
+          </div>
+        </section>
+
+        <section class="panel-section output-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">载体输出</p>
+              <h2>选择查看尺寸</h2>
+            </div>
+          </div>
+          <div id="carrier-list" class="carrier-list"></div>
+        </section>
+
+        <section class="panel-section marker-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">AI 标识检查</p>
+              <h2>显式与隐式都留档</h2>
+            </div>
+            <span class="pass-label">通过</span>
+          </div>
+          <div class="marker-checks">
+            <div class="marker-row">
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div><strong>显式标识</strong><small>画面保留 “AI 辅助生成 · 矢量重绘”</small></div>
+            </div>
+            <div class="marker-row">
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div><strong>隐式标识</strong><small>SVG metadata 与 PDF 文档信息均登记</small></div>
+            </div>
+            <div class="marker-row">
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div><strong>来源登记</strong><small>原创几何元素，无外部图片素材</small></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="stage" aria-label="图案预览和输出文件">
+        <div class="stage-toolbar">
+          <div>
+            <p class="eyebrow">实时打样台</p>
+            <h2 id="stage-title">江面回声</h2>
+          </div>
+          <div class="stage-actions">
+            <span id="stage-size" class="stage-size">明信片 · 148 × 100 mm</span>
+            <button class="button button-outline" type="button" data-action="reset">恢复示例</button>
+          </div>
+        </div>
+
+        <div class="preview-board">
+          <div class="preview-caption">
+            <span id="preview-pattern">江面回声</span>
+            <span id="preview-carrier">明信片</span>
+          </div>
+          <div id="preview-frame" class="preview-frame"></div>
+          <div class="preview-ruler ruler-x"><span>出血 3mm</span><span>安全区</span><span>出血 3mm</span></div>
+          <div class="preview-ruler ruler-y"><span>3</span><span>安全区</span><span>3</span></div>
+        </div>
+
+        <div class="output-heading">
+          <div>
+            <p class="eyebrow">完整输出</p>
+            <h2>三套图案 × 三种载体</h2>
+          </div>
+          <span>共 9 个独立 PDF</span>
+        </div>
+        <div id="output-grid" class="output-grid"></div>
+
+        <div class="source-strip">
+          <div class="source-strip-icon" aria-hidden="true">↗</div>
+          <div>
+            <strong>源稿可继续编辑</strong>
+            <p>下载当前 SVG，或查看 <a href="source/source-manifest.csv" download>素材来源登记表</a>。源稿内含 AI 标识 metadata。</p>
+          </div>
+          <button class="button button-dark" type="button" data-action="download-source">下载 SVG</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>江岸老街文创图案设计助手 · 22</div>
+    <div>原创矢量 · 不虚构历史建筑 · 3mm 出血</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

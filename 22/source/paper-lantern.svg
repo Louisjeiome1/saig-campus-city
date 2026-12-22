@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 405" width="600" height="405">
+  <title>纸灯影 · 江岸老街</title>
+  <metadata data-ai-assisted="true">AI 辅助生成 · 矢量重绘。自有原创几何元素，无外部图片素材，不描摹历史建筑。</metadata>
+  <rect width="600" height="405" fill="#F4EBD8"/>
+  <g stroke="#D39A52" stroke-width="2" fill="none"><path d="M74 109v113M205 81v134M346 105v117M488 73v138"/></g>
+  <g fill="#7C4D5A"><circle cx="74" cy="251" r="45"/><circle cx="205" cy="243" r="53"/><circle cx="346" cy="251" r="43"/><circle cx="488" cy="239" r="57"/></g>
+  <g fill="#F4EBD8"><circle cx="74" cy="251" r="19"/><circle cx="205" cy="243" r="23"/><circle cx="346" cy="251" r="18"/><circle cx="488" cy="239" r="25"/></g>
+  <g stroke="#D39A52" stroke-width="3" stroke-linecap="round"><path d="M52 251h44M205 243h22M324 251h44M460 239h56"/></g>
+  <text x="36" y="54" fill="#7C4D5A" font-family="Arial, sans-serif" font-size="20" letter-spacing="2">江岸老街</text>
+  <text x="36" y="78" fill="#7C4D5A" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.6">沿江而生 · 把记忆带回家</text>
+  <text x="420" y="374" fill="#7C4D5A" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.2">AI ASSISTED · VECTOR REDRAW</text>
+</svg>

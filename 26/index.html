@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f0f4f9">
+  <title>场序 · 活动布置工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="quote.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="images.js"></script>
+  <script defer src="delivery.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="identity">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>场序</div>
+    <button id="projects" class="plain" title="打开样例或导入项目"><span id="title"></span><i data-icon="down"></i></button>
+  </div>
+  <nav aria-label="工作区">
+    <button data-view="layout" aria-current="page"><i data-icon="layout"></i>点位布置</button>
+    <button data-view="effect"><i data-icon="image"></i>效果示意</button>
+    <button data-view="bill"><i data-icon="bill"></i>物料与报价</button>
+  </nav>
+  <div class="actions">
+    <span id="saved" class="muted"></span>
+    <button class="plain" id="undo" aria-label="撤销" title="撤销 Ctrl+Z"><i data-icon="undo"></i></button>
+    <button class="plain" id="redo" aria-label="重做" title="重做 Ctrl+Shift+Z"><i data-icon="redo"></i></button>
+    <button class="primary" id="export"><i data-icon="save"></i>导出<span class="wide">方案</span></button>
+  </div>
+</header>
+<main>
+  <div class="work">
+    <section class="sheet" id="layout" aria-label="点位布置">
+      <div class="bar">
+        <div class="barTitle"><strong>平面点位图</strong><span class="muted" id="scale"></span></div>
+        <div class="tools">
+          <button class="plain" id="grid" aria-pressed="true" title="切换 1 米网格"><i data-icon="grid"></i><span class="wide">网格</span></button>
+          <button class="plain" id="underlay" aria-pressed="true" title="显示或隐藏平面底图"><i data-icon="layers"></i><span class="wide">底图</span></button>
+          <button class="soft" id="add"><i data-icon="plus"></i>加点位</button>
+        </div>
+      </div>
+      <div class="board" id="board">
+        <canvas id="map" tabindex="0" aria-label="等比例点位图，选中可拖动，方向键微调。也可从点位列表编辑坐标。"></canvas>
+      </div>
+      <div class="footbar">
+        <div class="legend">
+          <span class="borderKey">留边</span><span class="aisleKey">主通道</span>
+          <span class="wide">拖动移位，点击编辑</span>
+        </div>
+        <div class="zoom">
+          <button id="less" aria-label="缩小"><i data-icon="minus"></i></button>
+          <button id="fit" title="恢复适合窗口的比例">100%</button>
+          <button id="more" aria-label="放大"><i data-icon="plus"></i></button>
+        </div>
+      </div>
+    </section>
+    <section class="sheet" id="effect" hidden aria-label="效果示意">
+      <div class="bar">
+        <strong>布置效果图 <span class="tag">示意</span></strong>
+        <button class="soft" data-action="calibrate"><i data-icon="focus"></i>校准照片</button>
+      </div>
+      <div id="scene"></div>
+      <div class="credit" id="credit"></div>
+    </section>
+    <section class="sheet" id="bill" hidden aria-label="物料与报价">
+      <div class="bar">
+        <div class="barTitle"><strong>物料与报价</strong><span class="muted" id="lineCount"></span></div>
+        <button class="soft" data-action="prices"><i data-icon="edit"></i>编辑价目表</button>
+      </div>
+      <div id="billContent"></div>
+    </section>
+    <div class="statusbar">
+      <button id="review"></button>
+      <button class="plain" data-action="brief"><i data-icon="page"></i>布置方案</button>
+      <button class="plain" data-view="bill" id="total"></button>
+    </div>
+  </div>
+  <aside id="panel" aria-label="项目与点位"></aside>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button class="plain" id="closeDialog" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="dialogBody"></div>
+  <div id="dialogError" role="alert" hidden></div>
+  <div id="dialogActions"></div>
+</dialog>
+<input id="import" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" hidden></div>
+<noscript>请在启用 JavaScript 的浏览器中打开本工具。</noscript>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 360">
+  <defs>
+    <pattern id="water" width="42" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 7h12m12 15h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+    </pattern>
+    <g id="tree">
+      <ellipse cx="2.5" cy="3.5" rx="7.5" ry="6" fill="#6eb899" opacity=".4"/>
+      <circle r="7.5" fill="#80cfa4"/><circle cx="-1.5" cy="-2" r="6" fill="#a2e0ae"/>
+      <path d="M-5 0q0-5 5-5" stroke="#e6f7be" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#tree" x="2" y="9"/><use xlink:href="#tree" x="14" y="3"/>
+      <use xlink:href="#tree" x="19" y="14" transform="scale(.86)"/>
+      <use xlink:href="#tree" x="31" y="12"/>
+    </g>
+    <g id="line">
+      <use xlink:href="#tree"/><use xlink:href="#tree" x="21"/><use xlink:href="#tree" x="42"/>
+      <use xlink:href="#tree" x="63"/><use xlink:href="#tree" x="84"/>
+    </g>
+    <g id="hall">
+      <rect x="5" y="9" width="74" height="29" rx="5" fill="#c2d4df"/>
+      <rect y="5" width="74" height="28" rx="4" fill="#a9c3d7"/>
+      <rect width="74" height="27" rx="4" fill="#f8fcff" stroke="#c8dbe6" stroke-width="1.4"/>
+      <rect x="4" y="4" width="66" height="19" rx="2" fill="#dce9f2"/>
+      <path d="M8 10h58M8 16h58" stroke="#c9ddea" stroke-width="2"/>
+      <path d="M13 7v13m45-13v13" stroke="#f2f8fd" stroke-width="3"/>
+    </g>
+    <g id="house">
+      <use xlink:href="#hall"/>
+      <rect x="2" y="2" width="70" height="23" rx="3" fill="#ffd5ad"/>
+      <path d="M4 14h66l-9 9H12Z" fill="#f0b78d"/>
+      <path d="M5 13h64" stroke="#fff2db" stroke-width="2"/>
+    </g>
+    <g id="block">
+      <use xlink:href="#hall"/><use xlink:href="#hall" x="0" y="47"/>
+      <use xlink:href="#line" x="2" y="43" transform="scale(.82)"/>
+    </g>
+    <g id="court" stroke="#fff" stroke-width="1.6">
+      <rect width="47" height="76" rx="4" fill="#7ad1c5"/>
+      <path d="M3 38h41M12 1v12h23V1m0 74V63H12v12" fill="none"/>
+      <circle cx="23.5" cy="38" r="7" fill="none"/>
+    </g>
+    <path id="river" d="M-30 -40C75 79 61 160 137 215S277 240 360 290S493 405 621 323S674 242 758 208S819 125 921 97Q986 80 1042 18"/>
+    <path id="roads" d="M-30 128L550 39Q581 35 609 48L849 144Q883 157 914 147L1020 113
+       M128 -34L184 364M301 -34L326 122Q331 153 370 164L731 284Q766 294 746 373
+       M-10 310L348 262Q396 257 458 273L683 348M623 -17L534 380
+       M750 -31L666 224M994 373L893 161M778 359L736 281M399 -30L431 129L372 369"/>
+    <path id="paths" d="M52 22L291 -16M75 72L307 37M89 160L331 123M197 62L212 161
+       M271 134L285 237M334 106L412 94L555 133L590 123M326 128L441 170L495 70
+       M334 222L425 231L576 276M257 280L266 360M183 182L319 164L357 204
+       M440 169L477 213L531 114M564 182L643 213L662 167L735 193
+       M582 133L698 169M608 73L706 108M630 128L645 87L665 94L650 139
+       M727 45L900 117M770 87L744 154M890 160L929 221L1010 188M709 2L872 63
+       M890 203L968 365M985 122L1020 207M762 329L903 287M292 233L340 245"/>
+  </defs>
+  <rect width="1000" height="360" fill="#e5eff1"/>
+  <g fill="#cfebd6">
+    <path d="M0 0h132l17 107L0 127zm325 0h70l11 58-72 9zM113 141l73-10 20 111-71 26z"/>
+    <path d="M336 170l218 73-12 43-135-31-81-6zM453 75l93-21 48 6-28 129-87-30zM574 260l136 40 5 55-148-23z"/>
+    <path d="M692 190l37-86 163 62 93 201H768L735 294zM746 0h254v111l-104 25-162-60zM0 324l147-39 22 75H0z"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#river" stroke="#bbebd8" stroke-width="102"/>
+    <use xlink:href="#river" stroke="#f8fffd" stroke-width="78"/>
+    <use xlink:href="#river" stroke="#9ddcf6" stroke-width="67"/>
+    <use xlink:href="#river" stroke="url(#water)" stroke-width="63"/>
+    <use xlink:href="#paths" stroke="#fff" stroke-width="5"/>
+    <use xlink:href="#roads" stroke="#cbdde7" stroke-width="19"/>
+    <use xlink:href="#roads" stroke="#fff" stroke-width="15"/>
+    <use xlink:href="#roads" stroke="#d5e3eb" stroke-width="1.3" stroke-dasharray="7 6"/>
+  </g>
+  <g transform="translate(834 232) rotate(-25)">
+    <rect x="-61" y="-79" width="122" height="161" rx="61" fill="#a4d6b4"/>
+    <rect x="-58" y="-79" width="116" height="158" rx="58" fill="#ffb49c" stroke="white" stroke-width="3"/>
+    <g fill="none" stroke="#ffede6">
+      <rect x="-52" y="-73" width="104" height="146" rx="52"/>
+      <rect x="-47" y="-68" width="94" height="136" rx="47"/>
+    </g>
+    <rect x="-41" y="-62" width="82" height="124" rx="41" fill="#7ccfa0" stroke="#fff" stroke-width="2"/>
+    <path d="M-31-40H31V40H-31ZM-31 0H31M-16-40v13h32v-13m0 80V27h-32v13" fill="none" stroke="#fff" stroke-width="1.6"/>
+    <circle r="11" stroke="#fff" fill="none" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(161 10) rotate(-9)">
+    <use xlink:href="#block"/><use xlink:href="#block" x="87"/>
+  </g>
+  <use xlink:href="#house" transform="translate(200 118) rotate(-9)"/>
+  <use xlink:href="#house" transform="translate(207 164) rotate(-9)"/>
+  <use xlink:href="#hall" transform="translate(101 180) rotate(-8) scale(.78)"/>
+  <use xlink:href="#hall" transform="translate(25 251) rotate(-8)"/>
+  <use xlink:href="#hall" transform="translate(16 177) rotate(79) scale(.77)"/>
+  <use xlink:href="#hall" transform="translate(186 300) rotate(-8) scale(.85)"/>
+  <use xlink:href="#hall" transform="translate(212 342) rotate(-8)"/>
+  <use xlink:href="#hall" transform="translate(301 306) rotate(21)"/>
+  <use xlink:href="#block" transform="translate(342 75) rotate(-8) scale(.86)"/>
+  <use xlink:href="#house" transform="translate(441 127) rotate(18) scale(1.12)"/>
+  <use xlink:href="#house" transform="translate(440 177) rotate(18)"/>
+  <use xlink:href="#hall" transform="translate(432 12) rotate(-9)"/>
+  <use xlink:href="#hall" transform="translate(524 49) rotate(17) scale(.82)"/>
+  <use xlink:href="#hall" transform="translate(529 288) rotate(18)"/>
+  <use xlink:href="#hall" transform="translate(629 45) rotate(21)"/>
+  <use xlink:href="#hall" transform="translate(625 78) rotate(21)"/>
+  <use xlink:href="#hall" transform="translate(610 126) rotate(21) scale(.84)"/>
+  <use xlink:href="#house" transform="translate(642 -4) rotate(21)"/>
+  <use xlink:href="#court" transform="translate(756 6) rotate(21) scale(.86)"/>
+  <use xlink:href="#court" transform="translate(801 23) rotate(21) scale(.86)"/>
+  <use xlink:href="#block" transform="translate(940 159) rotate(-19)"/>
+  <use xlink:href="#hall" transform="translate(890 8) rotate(-12)"/>
+  <use xlink:href="#house" transform="translate(966 254) rotate(64)"/>
+  <use xlink:href="#court" transform="translate(925 302) rotate(-25) scale(.8)"/>
+  <g>
+    <use xlink:href="#line" transform="translate(173 92) rotate(-8)"/>
+    <use xlink:href="#line" transform="translate(311 16) rotate(81)"/>
+    <use xlink:href="#line" transform="translate(38 129) rotate(61)"/>
+    <use xlink:href="#line" transform="translate(338 228) rotate(12)"/>
+    <use xlink:href="#line" transform="translate(326 275) rotate(6)"/>
+    <use xlink:href="#line" transform="translate(470 243) rotate(16)"/>
+    <use xlink:href="#line" transform="translate(607 34) rotate(21)"/>
+    <use xlink:href="#line" transform="translate(728 130) rotate(112)"/>
+    <use xlink:href="#line" transform="translate(906 177) rotate(63)"/>
+    <use xlink:href="#line" transform="translate(747 291) rotate(49)"/>
+    <use xlink:href="#grove" x="10" y="94"/><use xlink:href="#grove" x="104" y="53"/>
+    <use xlink:href="#grove" x="201" y="194"/><use xlink:href="#grove" x="290" y="193"/>
+    <use xlink:href="#grove" x="120" y="302"/><use xlink:href="#grove" x="82" y="230"/>
+    <use xlink:href="#grove" x="382" y="26"/><use xlink:href="#grove" x="411" y="221"/>
+    <use xlink:href="#grove" x="514" y="111"/><use xlink:href="#grove" x="508" y="210"/>
+    <use xlink:href="#grove" x="563" y="5"/><use xlink:href="#grove" x="593" y="184"/>
+    <use xlink:href="#grove" x="680" y="312"/><use xlink:href="#grove" x="824" y="45"/>
+    <use xlink:href="#grove" x="868" y="320"/><use xlink:href="#grove" x="940" y="110"/>
+    <use xlink:href="#grove" x="905" y="275"/><use xlink:href="#grove" x="711" y="256"/>
+    <use xlink:href="#grove" x="676" y="138"/><use xlink:href="#grove" x="666" y="225"/>
+  </g>
+</svg>

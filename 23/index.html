@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132d35">
+  <title>江岸老街 · 事实讲解</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand-mark" aria-hidden="true">江岸<br><span>旧事</span></div>
+      <div class="masthead-copy">
+        <p class="kicker">SAIG 23 · 墨以文化 · 史料讲解</p>
+        <h1>站在老房子前，<br><em>听见有出处的故事。</em></h1>
+        <p class="lead">选一处江岸老建筑，用中文或英文提问。回答只使用已登记的政府、文保和地方志公开资料，资料不足时会保留“暂无确切资料”。</p>
+      </div>
+      <div class="language-switch" role="group" aria-label="语言">
+        <button type="button" data-lang="zh" class="is-active">中文</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="intro-strip" aria-label="使用提示">
+      <span class="strip-dot"></span>
+      <span>16 处真实旧建筑与街区</span>
+      <span>·</span>
+      <span>每条答案带来源、标题和定位</span>
+      <span>·</span>
+      <span>支持朗读，语音不可用时可直接输入</span>
+    </section>
+
+    <div class="workspace">
+      <section class="explorer panel">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">选择地点</p>
+            <h2 id="place-title">巴公房子</h2>
+            <p id="place-subtitle" class="translation">Bagong House</p>
+          </div>
+          <span id="fact-count" class="fact-count">11 条已核对事实</span>
+        </div>
+
+        <div class="photo-frame">
+          <img id="place-photo" src="photos/bagong.webp" alt="巴公房子实景照片">
+          <div class="photo-overlay">
+            <span>实景识别图</span>
+            <span id="photo-caption">照片来源与许可</span>
+          </div>
+        </div>
+
+        <label class="field-label" for="place-select">地点</label>
+        <select id="place-select" class="place-select"></select>
+        <div id="prompt-list" class="prompt-list" aria-label="推荐问题"></div>
+      </section>
+
+      <section class="conversation panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="kicker">问答讲解</p>
+            <h2>你想知道什么？</h2>
+          </div>
+          <span class="keyboard-hint">Ctrl / ⌘ + Enter</span>
+        </div>
+        <div class="question-box">
+          <textarea id="question" rows="4" placeholder="例如：它是哪一年建成的？后来怎么修缮？"></textarea>
+          <div class="question-actions">
+            <button id="voice" class="icon-button" type="button" title="语音输入" aria-label="语音输入">●</button>
+            <button id="clear" class="quiet-button" type="button">清空</button>
+            <button id="ask" class="ask-button" type="button">生成讲解</button>
+          </div>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <div class="answer-heading">
+          <div>
+            <p class="kicker">讲解回答</p>
+            <h3 id="answer-query"></h3>
+          </div>
+          <button id="speak" class="quiet-button" type="button">朗读回答</button>
+        </div>
+        <div id="answer" class="answer-card" aria-live="polite">
+          <div class="empty-state">
+            <strong>请问这处建筑。</strong>
+            <p>每条回答都会显示来源标题、网址和事实定位。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="sources panel">
+      <div class="sources-heading">
+        <div>
+          <p class="kicker">可追溯来源</p>
+          <h2>事实从哪里来</h2>
+        </div>
+        <p>打开原文可以复核对应段落。照片另有作者与许可登记。</p>
+      </div>
+      <div id="source-list" class="source-list">
+        <p class="muted">生成回答后显示对应来源。</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>本地运行 · 公开资料登记截至 2026-12-21</span>
+      <span>回答供讲解参考，文保和开放信息以管理部门最新公告为准</span>
+    </footer>
+  </main>
+  <script src="places.js"></script>
+  <script src="sources.js"></script>
+  <script src="photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

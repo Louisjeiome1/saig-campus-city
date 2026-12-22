@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b4d44">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b4d44'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' fill='%23f6f0e4'%3E%E5%B7%B7%3C/text%3E%3C/svg%3E">
+  <title>巷遇 · 文化活动策划与报名</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#plan" aria-label="返回策划工作台">
+        <span class="brand-mark" aria-hidden="true">巷</span>
+        <span>
+          <strong>巷遇</strong>
+          <small>江岸文化活动工作台</small>
+        </span>
+      </a>
+      <div class="mast-meta">
+        <span class="local-note"><i></i>本机运行 · 数据留在本活动</span>
+        <span id="todayLabel"></span>
+      </div>
+    </header>
+
+    <nav class="wayfinder" aria-label="工作台导航">
+      <a href="#plan" data-nav="plan"><span>01</span>策划与文案</a>
+      <a href="#join" data-nav="join"><span>02</span>报名页</a>
+      <a href="#manage" data-nav="manage"><span>03</span>名单与现场</a>
+      <a href="#summary" data-nav="summary"><span>04</span>真实小结</a>
+    </nav>
+
+    <main>
+      <section id="plan" class="view" aria-labelledby="planTitle">
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p class="section-kicker">一场活动，从参数到散场</p>
+            <h1 id="planTitle">把街巷里的想法，<br>落成一张可执行的日程。</h1>
+            <p class="lede">活动主题、时间、场地、人数和预算决定实际排期、预算分配、人员配置、宣传稿与活动海报。生成后可以继续报名、现场签到并依据真实记录做小结。</p>
+          </div>
+          <aside class="current-event-card" aria-live="polite">
+            <p class="card-label">当前活动</p>
+            <h2 id="currentTitle">尚无活动</h2>
+            <p id="currentMeta">填写左侧参数，或载入江岸街巷故事会样例。</p>
+            <div class="capacity-line">
+              <div class="capacity-bar"><i id="currentFill"></i></div>
+              <span id="currentSeats">0 / 0</span>
+            </div>
+            <div class="quick-actions">
+              <a class="text-link hidden" id="currentJoin" href="#join">打开报名页 →</a>
+              <button class="text-button" id="loadDemo" type="button">载入完整样例</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="workspace">
+          <form id="eventForm" class="form-panel" novalidate>
+            <div class="panel-heading">
+              <div>
+                <p class="card-label">活动参数</p>
+                <h2>先定义边界</h2>
+              </div>
+              <span class="form-step" id="formStep">未生成</span>
+            </div>
+            <div class="form-grid">
+              <label class="field field-wide">
+                <span>活动主题</span>
+                <input id="title" name="title" maxlength="50" minlength="2" required placeholder="例：江岸旧影 · 黎黄陂路街巷故事会" autocomplete="off">
+                <small>用一句具体的话说清活动体验。</small>
+              </label>
+              <label class="field">
+                <span>开始时间（北京时间）</span>
+                <input id="start_at" name="start_at" type="datetime-local" required>
+              </label>
+              <label class="field">
+                <span>结束时间</span>
+                <input id="end_at" name="end_at" type="datetime-local" required>
+              </label>
+              <label class="field field-wide">
+                <span>报名截止</span>
+                <input id="registration_deadline" name="registration_deadline" type="datetime-local" required>
+                <small>不得晚于活动开始时间。</small>
+              </label>
+              <label class="field field-wide">
+                <span>活动场地</span>
+                <input id="venue" name="venue" maxlength="80" minlength="4" required placeholder="写清集合点和入口">
+              </label>
+              <label class="field">
+                <span>活动人数</span>
+                <input id="capacity" name="capacity" type="number" min="1" max="300" required value="24">
+              </label>
+              <label class="field">
+                <span>预算（元）</span>
+                <input id="budget" name="budget" type="number" min="100" max="500000" step="1" required value="4800">
+              </label>
+              <label class="field field-wide">
+                <span>参与对象</span>
+                <input id="audience" name="audience" maxlength="160" minlength="4" required placeholder="例：在江岸生活、工作或来访的公众">
+              </label>
+              <label class="field field-wide">
+                <span>想解决的问题或活动目标</span>
+                <textarea id="objective" name="objective" maxlength="240" minlength="6" required rows="3"></textarea>
+              </label>
+              <label class="field">
+                <span>宣传语气</span>
+                <select id="tone" name="tone">
+                  <option>邻里亲切</option>
+                  <option>文化雅致</option>
+                  <option>年轻活力</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>海报视觉</span>
+                <select id="poster_style" name="poster_style">
+                  <option value="river">江水与窗棂</option>
+                  <option value="lane">旧巷暖色</option>
+                  <option value="night">夜行江岸</option>
+                </select>
+              </label>
+              <label class="field field-wide">
+                <span>无障碍与参与需求</span>
+                <textarea id="accessibility" name="accessibility" maxlength="240" rows="2" placeholder="选填。报名人也可以单独提出需求。"></textarea>
+              </label>
+              <label class="field field-wide">
+                <span>主办方联系说明</span>
+                <input id="organizer_contact" name="organizer_contact" maxlength="120" placeholder="选填，例如：活动组工作微信（演示）">
+              </label>
+            </div>
+            <div class="form-error" id="formError" role="alert" hidden></div>
+            <button class="primary-action" id="generateEvent" type="submit">
+              <span>生成可执行策划</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <div class="result-column">
+            <div class="empty-result" id="emptyResult">
+              <div class="empty-symbol" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <h2>策划结果将在这里展开</h2>
+              <p>会按活动时长分配环节，按预算生成分项，按人数给出人手配置，并同步生成宣传文案与可下载海报。</p>
+            </div>
+            <article id="planResult" class="plan-result" hidden aria-live="polite">
+              <header class="result-head">
+                <div>
+                  <p class="card-label">可执行策划</p>
+                  <h2 id="planEventTitle"></h2>
+                  <p id="planEventMeta"></p>
+                </div>
+                <button class="outline-action" id="downloadPoster" type="button">下载海报 SVG</button>
+              </header>
+              <div class="metric-strip" id="planMetrics"></div>
+              <div class="result-tabs" role="tablist" aria-label="策划内容">
+                <button role="tab" aria-selected="true" data-result-tab="flow">执行排期</button>
+                <button role="tab" aria-selected="false" data-result-tab="budget">预算与人手</button>
+                <button role="tab" aria-selected="false" data-result-tab="copy">宣传文案</button>
+                <button role="tab" aria-selected="false" data-result-tab="risks">物料与风险</button>
+              </div>
+              <div class="tab-panel" data-result-panel="flow"></div>
+              <div class="tab-panel" data-result-panel="budget" hidden></div>
+              <div class="tab-panel" data-result-panel="copy" hidden></div>
+              <div class="tab-panel" data-result-panel="risks" hidden></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="join" class="view" aria-labelledby="joinTitle" hidden>
+        <div class="join-layout">
+          <div class="join-story">
+            <p class="section-kicker">参与者看到的报名页</p>
+            <h1 id="joinTitle">沿街读城，<br>把故事留在江岸。</h1>
+            <p class="join-lede" id="joinLed"></p>
+            <div class="join-event-facts">
+              <div><span>时间</span><strong id="joinTime">待生成活动</strong></div>
+              <div><span>集合</span><strong id="joinVenue">待生成活动</strong></div>
+              <div><span>名额</span><strong id="joinCapacity">待生成活动</strong></div>
+            </div>
+            <div class="join-access">
+              <span>参与支持</span>
+              <p id="joinAccessibility">生成活动后会显示本场活动的无障碍说明。</p>
+            </div>
+          </div>
+          <div class="registration-column">
+            <div class="registration-card" id="registrationCard">
+              <div class="panel-heading">
+                <div>
+                  <p class="card-label">报名信息</p>
+                  <h2>占一个活动名额</h2>
+                </div>
+                <span class="capacity-chip" id="joinStatus">待开放</span>
+              </div>
+              <form id="joinForm" novalidate>
+                <label class="field">
+                  <span>称呼</span>
+                  <input id="guestName" name="name" maxlength="40" required autocomplete="name">
+                </label>
+                <label class="field">
+                  <span>手机号或邮箱</span>
+                  <input id="guestContact" name="contact" maxlength="120" required autocomplete="email" placeholder="只用于本活动名额确认与提醒">
+                </label>
+                <label class="field">
+                  <span>参与需求（选填）</span>
+                  <textarea id="guestNeeds" name="needs" maxlength="240" rows="2" placeholder="如陪同、字幕、行动便利或饮食提醒"></textarea>
+                </label>
+                <label class="field">
+                  <span>给主办方的备注（选填）</span>
+                  <input id="guestNote" name="note" maxlength="240">
+                </label>
+                <label class="consent-row">
+                  <input id="guestConsent" name="consent" type="checkbox" required>
+                  <span>我知道报名信息只用于本活动，并同意用于名额确认、提醒和签到。</span>
+                </label>
+                <div class="form-error" id="joinError" role="alert" hidden></div>
+                <button class="primary-action" id="joinSubmit" type="submit">
+                  <span>提交报名</span><span aria-hidden="true">→</span>
+                </button>
+              </form>
+            </div>
+            <div class="receipt-card" id="receiptCard" hidden aria-live="polite">
+              <div class="receipt-mark" aria-hidden="true">✓</div>
+              <p class="card-label">报名结果</p>
+              <h2>名额已锁定</h2>
+              <p id="receiptText"></p>
+              <p id="myReminder" role="status" aria-live="polite">此页将在活动前 24 小时和 2 小时显示提醒。</p>
+              <div class="token-box">
+                <span>取消凭证</span>
+                <code id="cancelToken"></code>
+              </div>
+              <button class="outline-action" id="copyToken" type="button">复制取消凭证</button>
+              <button class="text-button danger-text" id="cancelMine" type="button">我不能参加了，取消报名</button>
+            </div>
+            <div class="recovery-card" id="cancelRecovery" hidden>
+              <p class="card-label">找回取消操作</p>
+              <h2>用报名凭证查收提醒</h2>
+              <p>凭证仅在本活动有效，请本人保管。已签到的报名由现场工作人员处理。</p>
+              <label class="field">
+                <span>取消凭证</span>
+                <input id="recoveryToken" autocomplete="off">
+              </label>
+              <button class="outline-action" id="recoverInbox" type="button">查看我的提醒</button>
+              <button class="text-button danger-text" id="recoveryCancel" type="button">取消这条报名</button>
+              <div class="form-error" id="recoveryError" role="alert" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="manage" class="view" aria-labelledby="manageTitle" hidden>
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">主办方现场工作台</p>
+            <h1 id="manageTitle">名单只属于这一场。</h1>
+            <p class="lede">这里只显示当前活动的报名、取消和签到记录。提醒队列由活动时间决定，重复扫描不会重复入队。</p>
+          </div>
+          <button class="outline-action" id="refreshManage" type="button">刷新本活动记录</button>
+        </div>
+        <div class="manage-metrics" id="manageMetrics"></div>
+        <div class="manage-toolbar">
+          <label class="search-field">
+            <span class="visually-hidden">搜索本活动参与者</span>
+            <input id="attendeeSearch" placeholder="搜索称呼或脱敏联系方式" autocomplete="off">
+          </label>
+          <div class="segmented" role="group" aria-label="筛选报名状态">
+            <button data-attendee-filter="all" aria-pressed="true" type="button">全部</button>
+            <button data-attendee-filter="registered" aria-pressed="false" type="button">待签到</button>
+            <button data-attendee-filter="checked_in" aria-pressed="false" type="button">已签到</button>
+            <button data-attendee-filter="cancelled" aria-pressed="false" type="button">已取消</button>
+          </div>
+        </div>
+        <div class="management-grid">
+          <div class="roster-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="card-label">本场名单</p>
+                <h2 id="rosterHeading">0 条报名</h2>
+              </div>
+            </div>
+            <div id="attendeeList" class="attendee-list"></div>
+          </div>
+          <aside class="reminder-panel">
+            <p class="card-label">自动提醒</p>
+            <h2>按活动时间入队</h2>
+            <p>后台每分钟扫描一次。活动前 24 小时与 2 小时自动生成提醒，同一个人同一批次只入队一次。</p>
+            <div class="reminder-timeline">
+              <div><i></i><span>活动前 24 小时</span><strong id="reminder24">等待扫描</strong></div>
+              <div><i></i><span>活动前 2 小时</span><strong id="reminder2">等待扫描</strong></div>
+            </div>
+            <button class="outline-action full-width" id="runReminders" type="button">立即检查提醒队列</button>
+            <div class="form-error" id="reminderError" role="alert" hidden></div>
+            <div class="reminder-log" id="reminderLog"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="summary" class="view" aria-labelledby="summaryTitle" hidden>
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">活动后的一页记录</p>
+            <h1 id="summaryTitle">用发生过的数据，<br>说完这一场。</h1>
+            <p class="lede">小结直接读取本活动的报名、取消、签到和提醒记录。没有记录时，不会编造“20 人报名、18 人签到”的结果。</p>
+          </div>
+          <button class="primary-action compact-action" id="openSummary" type="button">打开一页小结 ↗</button>
+        </div>
+        <div class="summary-showcase">
+          <div class="summary-sheet" id="summaryPreview">
+            <p class="card-label">预览 · 实时数据</p>
+            <h2>等待活动数据</h2>
+            <p>生成活动后，这里会显示有效报名、签到、到场率、提醒数和下一场建议。</p>
+          </div>
+          <aside class="summary-aside">
+            <p class="card-label">可复用边界</p>
+            <h2>四层逻辑，换主题可复用</h2>
+            <ol class="reuse-list">
+              <li><span>01</span><div><strong>参数约束</strong><p>时长、截止时间、容量与预算通过服务端校验。</p></div></li>
+              <li><span>02</span><div><strong>活动范围</strong><p>报名、签到、取消、提醒与小结都绑定一个活动 ID。</p></div></li>
+              <li><span>03</span><div><strong>容量事务</strong><p>名额判定和写入放在同一数据库事务中。</p></div></li>
+              <li><span>04</span><div><strong>真实记录</strong><p>一页小结只读取本活动保存的状态变化。</p></div></li>
+            </ol>
+            <p class="privacy-note">对外预览不展示完整手机号或邮箱。导出小结也不包含个人联系方式。</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>墨以文化 · SAIG #24 文化活动策划与报名助手</span>
+      <span>本活动数据 · 本机持久化</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

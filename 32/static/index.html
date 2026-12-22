@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>巴公有礼 · Bagong Concierge</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/guest.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span aria-hidden="true">巴</span><strong id="name">巴公有礼</strong></div>
+  <div class="switch"><button id="zh" aria-pressed="true">中文</button><button id="en" aria-pressed="false">EN</button></div>
+  <button class="primary" id="contact" disabled>联系前台</button>
+</header>
+<main>
+  <section id="cover">
+    <div class="intro">
+      <h1 id="welcome">欢迎来到<br>巴公房子</h1>
+      <p id="sub">入住、出行，或是这栋楼的故事，您想了解什么？</p>
+    </div>
+    <figure><img src="/static/house.webp" alt=""><figcaption id="art">AI 生成插画</figcaption></figure>
+  </section>
+  <form id="ask" autocomplete="off">
+    <div class="search"><input type="text" id="question" maxlength="240" autocomplete="off" spellcheck="false" placeholder="试试问「早餐几点结束？」" aria-label="住客提问"><button class="primary" id="send" disabled>提问 ↑</button></div>
+    <small id="hint">赛事演示须知 · 请勿输入任何证件信息</small>
+  </form>
+  <section id="ticket" role="status" hidden></section>
+  <div id="earlier" hidden></div>
+  <section id="result" aria-live="polite" hidden></section>
+  <nav id="topics" aria-label="服务主题"></nav>
+  <section id="options"></section>
+</main>
+</body>
+</html>
